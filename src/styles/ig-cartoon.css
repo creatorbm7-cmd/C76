@@ -737,3 +737,72 @@
   will-change: auto !important;
 }
 .ig .ig-top-r .ig-ic { perspective: none !important; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   26. C74 + GAMES GLAMOUR
+   ───────────────────────────────────────────────────────────────────────────
+   Extends the emerald-sticker language to the C74 Token screen (hero, coin,
+   stat cards, rows, icon chips, tier pill) and the Games/Explore screen (search,
+   category chips, game grid tiles, featured cards, play button, PLAY FREE tag).
+   Presentation only; free-play, money OFF.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ---- C74 Token ---- */
+.ig .igc74-hero {
+  border-radius: 20px !important;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(46, 224, 138, .3),
+    inset 0 2px 0 2px rgba(255, 255, 255, .1),
+    0 10px 0 -3px rgba(4, 16, 10, .5),
+    0 24px 38px -18px rgba(0, 0, 0, .9) !important;
+}
+.ig .igc74-coin { filter: drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(240,201,74,.35)) !important; }
+.ig .igc74-bal-v { filter: drop-shadow(0 1.5px 0 rgba(4,18,10,.95)) drop-shadow(0 0 7px rgba(2,12,7,.55)) !important; }
+.ig .igc74-stat,
+.ig .igc74-card,
+.ig .igc74-util,
+.ig .igc74-soon {
+  border-radius: 16px !important;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(46, 224, 138, .28),
+    0 6px 0 -2px rgba(4, 16, 10, .5),
+    0 16px 26px -16px rgba(0, 0, 0, .85) !important;
+}
+.ig .igc74-stat-i,
+.ig .igc74-row-ic,
+.ig .igc74-soon-i {
+  border-radius: 13px !important;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(46, 224, 138, .34),
+    0 4px 0 -1px rgba(4, 16, 10, .7) !important;
+}
+.ig .igc74-stat-i svg,
+.ig .igc74-row-ic svg { filter: drop-shadow(0 1.5px 0 rgba(4, 18, 10, .7)); }
+.ig .igc74-tier { box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 3px 0 -1px rgba(4,16,10,.7) !important; }
+.ig .igc74-sec,
+.ig .igc74-sect { text-shadow: 0 1.5px 0 rgba(4, 18, 10, .7); }
+
+/* ---- Games / Explore ---- */
+.ig .ige-search {
+  border-radius: 14px !important;
+  box-shadow: inset 0 0 0 1.5px rgba(46, 224, 138, .3), 0 4px 0 -2px rgba(4, 16, 10, .6) !important;
+}
+.ig .ige-cat {
+  box-shadow: inset 0 0 0 1.5px rgba(46, 224, 138, .25), 0 3px 0 -1px rgba(4, 16, 10, .6) !important;
+}
+.ig .ige-cat.on,
+.ig .ige-cat[aria-selected="true"] {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 3px 0 -1px rgba(4,16,10,.7), 0 0 14px -4px rgba(240,201,74,.5) !important;
+}
+.ig .ige-cell {
+  border-radius: 14px !important;
+  box-shadow: inset 0 0 0 1.5px rgba(46, 224, 138, .3), 0 6px 0 -3px rgba(4, 16, 10, .5), 0 14px 22px -14px rgba(0, 0, 0, .85) !important;
+}
+.ig .igo-thumb {
+  box-shadow: inset 0 0 0 1.5px rgba(46, 224, 138, .32), 0 8px 0 -3px rgba(4, 16, 10, .5), 0 20px 34px -16px rgba(0, 0, 0, .9) !important;
+}
+.ig .igo-play {
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.6), 0 4px 0 -1px rgba(120,78,18,.7), 0 6px 14px -5px rgba(0,0,0,.7) !important;
+}
+.ig .igo-tag { box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 2px 0 -1px rgba(4,16,10,.6) !important; }
+.ig .igo-title { text-shadow: 0 1.5px 0 rgba(4, 18, 10, .7); }
