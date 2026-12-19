@@ -1,64 +1,91 @@
 /* ============================================================================
-   POWER-PNG ICON TREATMENT
-   Turns every flat lucide line-icon across the app into a glossy 3D gold
-   "power badge" — gradient stroke + bevel + depth + gold aura — so the UI
-   reads like premium raster PNG icons without shipping 100+ raster files.
-
-   The gold/emerald paint servers (#igIconGold / #igIconEmerald) live in
-   index.html, so they are present before React mounts. A solid-gold fallback
-   colour is given after each url() so an icon is never invisible if a paint
-   server is ever missing. A tight dark contour keeps gold icons legible even
-   on gold surfaces. Presentation only. Reduced-motion safe.
+   RICH ICON PALETTE  (replaces the former all-gold "power" treatment)
+   ----------------------------------------------------------------------------
+   Icons are KEPT — the uniform gold stroke + heavy aura is removed. Every
+   lucide line-icon now inherits its context colour (currentColor) with only a
+   light depth shadow, so chrome/utility icons stay calm. Meaningful icons are
+   then painted with a jewel-tone palette via lucide's own per-icon classes
+   (e.g. .lucide-crown), so the whole app reads rich and multi-coloured from a
+   single sheet — no per-file edits, no raster files. Presentation only.
+   Reduced-motion safe.
    ============================================================================ */
 
-/* Every lucide icon → glossy gold. */
+:root {
+  --ic-gold:#f0c94a; --ic-emerald:#3ae08c; --ic-rose:#ff6f91; --ic-sapphire:#5aa6ff;
+  --ic-violet:#bb8cff; --ic-amber:#ffab3d; --ic-red:#ff5a6a; --ic-cyan:#3fe0cf; --ic-lime:#a6e05a;
+}
+
+/* Base: neutral, follows context colour, subtle depth only. */
 svg.lucide {
-  stroke: url(#igIconGold) #f0c94a;      /* gradient gold, solid-gold fallback */
-  stroke-width: 2.05px;
-  overflow: visible;                      /* let the aura breathe, not clip */
-  filter:
-    drop-shadow(0 0 0.8px rgba(10, 26, 18, 0.9))     /* crisp dark contour → legible on any bg */
-    drop-shadow(0 1px 0 rgba(255, 252, 232, 0.4))    /* top light edge (bevel) */
-    drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.5))      /* depth below */
-    drop-shadow(0 0 4px rgba(240, 201, 74, 0.45));   /* soft gold aura */
-  transition: filter 0.16s ease, transform 0.16s ease;
+  stroke: currentColor;
+  stroke-width: 2px;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1.4px rgba(0, 0, 0, 0.35));
+  transition: transform 0.16s ease, filter 0.16s ease;
 }
+svg.lucide[fill]:not([fill="none"]) { fill: currentColor; }
 
-/* Filled glyphs (star/heart/etc. rendered with a fill) get the gold fill too. */
-svg.lucide[fill]:not([fill="none"]),
-svg.lucide[fill]:not([fill="none"]) * {
-  fill: url(#igIconGold) #f0c94a;
-}
-
-/* Opt-in emerald variant for anything that wants the green glyph instead. */
-svg.lucide.ig-ic-emerald {
-  stroke: url(#igIconEmerald) #2ee08a;
-  filter:
-    drop-shadow(0 0 0.8px rgba(6, 22, 14, 0.9))
-    drop-shadow(0 1px 0 rgba(220, 255, 238, 0.4))
-    drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.5))
-    drop-shadow(0 0 4px rgba(46, 224, 138, 0.5));
-}
-
-/* Gentle lift + brighten when the icon sits in something you tap. */
-a:hover > svg.lucide,
-button:hover > svg.lucide,
-a:active > svg.lucide,
-button:active > svg.lucide,
+/* Gentle lift on anything tappable. */
+a:hover > svg.lucide, button:hover > svg.lucide,
+a:active > svg.lucide, button:active > svg.lucide,
 [role="button"]:hover > svg.lucide {
-  transform: translateY(-0.5px) scale(1.06);
-  filter:
-    drop-shadow(0 0 0.8px rgba(10, 26, 18, 0.9))
-    drop-shadow(0 1px 0 rgba(255, 252, 232, 0.5))
-    drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55))
-    drop-shadow(0 0 7px rgba(240, 201, 74, 0.7));
+  transform: translateY(-0.5px) scale(1.07);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
 }
+
+/* ── Rich jewel-tone palette, scoped to the premium user app (.ig) ─────────
+   Meaningful icons get colour; neutral chrome (arrows, loaders, chevrons,
+   check/save/edit, search, close) deliberately stays currentColor. */
+
+/* GOLD — value, reward, premium */
+.ig svg.lucide-coins, .ig svg.lucide-crown, .ig svg.lucide-trophy,
+.ig svg.lucide-star, .ig svg.lucide-sparkles, .ig svg.lucide-dollar-sign,
+.ig svg.lucide-banknote, .ig svg.lucide-landmark, .ig svg.lucide-gem,
+.ig svg.lucide-percent, .ig svg.lucide-award, .ig svg.lucide-medal { color: var(--ic-gold); }
+
+/* EMERALD — success, money-in, play */
+.ig svg.lucide-check, .ig svg.lucide-circle-check,
+.ig svg.lucide-trending-up, .ig svg.lucide-wallet,
+.ig svg.lucide-arrow-down-to-line, .ig svg.lucide-arrow-down-left, .ig svg.lucide-play,
+.ig svg.lucide-badge-check { color: var(--ic-emerald); }
+
+/* ROSE — affection, likes, money-out */
+.ig svg.lucide-heart, .ig svg.lucide-heart-pulse, .ig svg.lucide-arrow-up-from-line,
+.ig svg.lucide-arrow-up-right, .ig svg.lucide-log-out { color: var(--ic-rose); }
+
+/* SAPPHIRE — comms, people, info */
+.ig svg.lucide-send, .ig svg.lucide-message-circle, .ig svg.lucide-mail,
+.ig svg.lucide-info, .ig svg.lucide-search, .ig svg.lucide-users, .ig svg.lucide-users-icon,
+.ig svg.lucide-user-plus, .ig svg.lucide-radio, .ig svg.lucide-megaphone,
+.ig svg.lucide-headphones, .ig svg.lucide-eye, .ig svg.lucide-external-link { color: var(--ic-sapphire); }
+
+/* VIOLET — special, boosts, missions */
+.ig svg.lucide-zap, .ig svg.lucide-gift, .ig svg.lucide-target, .ig svg.lucide-key-round,
+.ig svg.lucide-scale, .ig svg.lucide-gamepad2, .ig svg.lucide-image { color: var(--ic-violet); }
+
+/* AMBER — energy, time, activity, notices */
+.ig svg.lucide-flame, .ig svg.lucide-clock, .ig svg.lucide-bell,
+.ig svg.lucide-activity { color: var(--ic-amber); }
+
+/* SAPPHIRE-SHIELD — security OK */
+.ig svg.lucide-shield-check, .ig svg.lucide-shield, .ig svg.lucide-lock { color: var(--ic-sapphire); }
+
+/* RED — danger, destructive, warnings */
+.ig svg.lucide-triangle-alert, .ig svg.lucide-shield-alert,
+.ig svg.lucide-circle-x, .ig svg.lucide-trash2 { color: var(--ic-red); }
+
+/* CYAN — utility you still want to pop (download/sync) */
+.ig svg.lucide-download, .ig svg.lucide-copy { color: var(--ic-cyan); }
+
+/* Opt-in helpers if a specific spot wants a forced tone. */
+.ig svg.lucide.ic-gold{color:var(--ic-gold);} .ig svg.lucide.ic-emerald{color:var(--ic-emerald);}
+.ig svg.lucide.ic-rose{color:var(--ic-rose);} .ig svg.lucide.ic-sapphire{color:var(--ic-sapphire);}
+.ig svg.lucide.ic-violet{color:var(--ic-violet);} .ig svg.lucide.ic-amber{color:var(--ic-amber);}
+.ig svg.lucide.ic-red{color:var(--ic-red);} .ig svg.lucide.ic-cyan{color:var(--ic-cyan);}
 
 @media (prefers-reduced-motion: reduce) {
   svg.lucide { transition: none; }
-  a:hover > svg.lucide,
-  button:hover > svg.lucide,
-  a:active > svg.lucide,
-  button:active > svg.lucide,
+  a:hover > svg.lucide, button:hover > svg.lucide,
+  a:active > svg.lucide, button:active > svg.lucide,
   [role="button"]:hover > svg.lucide { transform: none; }
 }

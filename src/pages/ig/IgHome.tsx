@@ -301,6 +301,11 @@ const CSS = `
   box-shadow:inset 0 1px 0 rgba(246,230,176,0.1); }
 .ig-dtile-ic { display:grid; place-items:center; width:26px; height:26px; border-radius:9px; color:var(--gold);
   background:rgba(240,201,74,0.1); border:1px solid rgba(240,201,74,0.22); margin-bottom:3px; }
+/* Rich per-tile accents */
+.ig-dtile:nth-child(1) .ig-dtile-ic { color:#ffab3d; background:rgba(255,171,61,0.12); border-color:rgba(255,171,61,0.28); }
+.ig-dtile:nth-child(2) .ig-dtile-ic { color:#bb8cff; background:rgba(187,140,255,0.12); border-color:rgba(187,140,255,0.3); }
+.ig-dtile:nth-child(3) .ig-dtile-ic { color:#3ae08c; background:rgba(58,224,140,0.12); border-color:rgba(58,224,140,0.3); }
+.ig-dtile:nth-child(2) .ig-dtile-bar i { background:linear-gradient(90deg,#c9a6ff,#8b5cf6); }
 .ig-dtile-v { font-size:15px; font-weight:900; color:#f3ffe9; font-variant-numeric:tabular-nums; line-height:1.05; }
 .ig-dtile-l { font-size:10px; font-weight:600; color:var(--mut); letter-spacing:.1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
 .ig-dtile-bar { position:absolute; left:11px; right:11px; bottom:6px; height:3px; border-radius:999px; background:rgba(240,201,74,0.14); overflow:hidden; }
