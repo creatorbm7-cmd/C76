@@ -4,7 +4,7 @@
   // exists even when the dashboard build command is unset. The build output
   // is then served as static assets (no server-side Worker script); SPA
   // client-side routes fall back to index.html.
-  "name": "c76",
+  "name": "c74",
   "compatibility_date": "2025-11-01",
   "build": {
     "command": "npm run build"
