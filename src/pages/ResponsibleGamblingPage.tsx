@@ -11,12 +11,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, ShieldAlert, Loader2, CheckCircle2, AlertCircle, Clock } from 'lucide-react';
-// V3 reset: legacy c7-sun27-compat token module dropped — local c7p palette map.
-const t = { colors: { emerald: { 500: '#12a04f' }, text: { secondary: 'rgba(234,255,244,0.82)', tertiary: 'rgba(234,255,244,0.55)', muted: 'rgba(234,255,244,0.40)' } } } as const;
 import { supabase } from '@/integrations/supabase/client';
-
-const BRAND = '#e02b3c';
-const WIN   = t.colors.emerald[500];
 
 const LIMIT_TILES = [0, 1000, 5000, 10000, 25000, 50000] as const; // 0 = no limit
 const BREAKS = [
@@ -75,84 +70,81 @@ export default function ResponsibleGamblingPage() {
   };
 
   return (
-    <div className="c7p-page" style={{ minHeight: '100vh', color: '#fff', paddingBottom: 'calc(128px + env(safe-area-inset-bottom, 0px))' }}>
+    <div className="c7p-page rg-page" style={{ minHeight: '100vh', color: '#fff', paddingBottom: 'calc(128px + env(safe-area-inset-bottom, 0px))' }}>
       <Styles />
 
       <header className="c7p-pg-bar">
         <button className="c7p-pg-back" onClick={() => navigate(-1)} aria-label="Back"><ArrowLeft size={18} /></button>
-        <span className="c7p-pg-title c7p-gold-text">Responsible Gambling</span>
+        <span className="c7p-pg-title c7p-gold-text">Responsible Gaming</span>
       </header>
 
-      <div className="rg-note-row">
-        <div className="rg-badge"><ShieldAlert size={14} /><span>STAY IN CONTROL</span></div>
-        <p className="rg-note">Set a daily deposit limit or take a break. These tools are here to keep play safe — 18+.</p>
-      </div>
+      <div className="rg-wrap">
+        {/* Shield hero — gold-framed emerald cabinet */}
+        <section className="rg-hero">
+          <span className="rg-hero-ic"><ShieldAlert size={26} /></span>
+          <div className="rg-badge"><ShieldAlert size={13} /><span>STAY IN CONTROL</span></div>
+          <p className="rg-note">Set a daily deposit limit or take a break. These tools are here to keep play safe — 18+.</p>
+        </section>
 
-      {loading ? (
-        <div style={{ padding: 60, textAlign: 'center', color: t.colors.text.tertiary }}><Loader2 size={26} className="rg-spin" /></div>
-      ) : excludedUntil ? (
-        <section style={{ padding: '12px 16px' }}>
-          <div className="rg-card" style={{ borderColor: `${BRAND}66`, padding: 18 }}>
-            <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-              <Clock size={22} color={BRAND} />
-              <div>
-                <div style={{ fontSize: 16, fontWeight: 800 }}>You're self-excluded</div>
-                <div style={{ fontSize: 12.5, color: t.colors.text.secondary, marginTop: 5, lineHeight: 1.5 }}>
-                  Deposits and play are blocked until <b style={{ color: '#fff' }}>{excludedUntil.toLocaleString()}</b>. This cannot be lifted early — it's there to protect you. If you need support, please reach out to a gambling-help service.
-                </div>
+        {loading ? (
+          <div className="rg-loading"><Loader2 size={26} className="rg-spin" /></div>
+        ) : excludedUntil ? (
+          <section className="rg-excluded">
+            <Clock size={22} className="rg-excluded-ic" />
+            <div>
+              <div className="rg-excluded-t">You're self-excluded</div>
+              <div className="rg-excluded-s">
+                Deposits and play are blocked until <b>{excludedUntil.toLocaleString()}</b>. This cannot be lifted early — it's there to protect you. If you need support, please reach out to a gambling-help service.
               </div>
             </div>
-          </div>
-        </section>
-      ) : (
-        <>
-          {/* Daily deposit limit */}
-          <section style={{ padding: '8px 16px 0' }}>
+          </section>
+        ) : (
+          <>
+            {/* Daily deposit limit */}
             <SectionLabel icon="💵">Daily deposit limit</SectionLabel>
-            <div className="rg-tile-grid">
-              {LIMIT_TILES.map((a) => (
-                <button key={a} type="button" className="c7p-glass rg-tile" data-active={limit === String(a) || (a === 0 && limit === '')}
-                  onClick={() => setLimit(a === 0 ? '' : String(a))}>
-                  {a === 0 ? 'No limit' : a.toLocaleString()}
-                </button>
-              ))}
-            </div>
-            <input className="rg-input" type="number" inputMode="numeric" placeholder="Custom amount (blank = no limit)"
-              value={limit} onChange={(e) => setLimit(e.target.value)} min={0} style={{ marginTop: 10 }} />
-            <button className="c7p-btn-green rg-save" onClick={saveLimit} disabled={savingLimit} style={{ marginTop: 12 }}>
-              {savingLimit ? <Loader2 size={16} className="rg-spin" /> : 'Save limit'}
-            </button>
-            <p className="rg-hint">Your current limit: <b>{row?.daily_deposit_limit != null && row.daily_deposit_limit > 0 ? row.daily_deposit_limit.toLocaleString() : 'none'}</b>. Deposits above this are blocked for the day.</p>
-          </section>
+            <section className="rg-card">
+              <div className="rg-tile-grid">
+                {LIMIT_TILES.map((a) => (
+                  <button key={a} type="button" className="rg-tile" data-active={limit === String(a) || (a === 0 && limit === '')}
+                    onClick={() => setLimit(a === 0 ? '' : String(a))}>
+                    {a === 0 ? 'No limit' : a.toLocaleString()}
+                  </button>
+                ))}
+              </div>
+              <input className="rg-input" type="number" inputMode="numeric" placeholder="Custom amount (blank = no limit)"
+                value={limit} onChange={(e) => setLimit(e.target.value)} min={0} />
+              <button className="rg-save" onClick={saveLimit} disabled={savingLimit}>
+                {savingLimit ? <Loader2 size={16} className="rg-spin" /> : 'Save limit'}
+              </button>
+              <p className="rg-hint">Your current limit: <b>{row?.daily_deposit_limit != null && row.daily_deposit_limit > 0 ? row.daily_deposit_limit.toLocaleString() : 'none'}</b>. Deposits above this are blocked for the day.</p>
+            </section>
 
-          {/* Self-exclusion */}
-          <section style={{ padding: '20px 16px 0' }}>
+            {/* Self-exclusion */}
             <SectionLabel icon="⏸️">Take a break (self-exclude)</SectionLabel>
-            <p className="rg-hint" style={{ marginTop: 0, marginBottom: 10 }}>Block yourself from depositing and playing for a chosen period. <b>This cannot be shortened</b> once set.</p>
-            <div className="rg-break-grid">
-              {BREAKS.map((b) => (
-                <button key={b.days} type="button" className="rg-break" onClick={() => selfExclude(b.days)} disabled={excluding !== null}>
-                  {excluding === b.days ? <Loader2 size={15} className="rg-spin" /> : b.label}
-                </button>
-              ))}
-            </div>
-          </section>
-        </>
-      )}
+            <section className="rg-card">
+              <p className="rg-hint rg-hint-top">Block yourself from depositing and playing for a chosen period. <b>This cannot be shortened</b> once set.</p>
+              <div className="rg-break-grid">
+                {BREAKS.map((b) => (
+                  <button key={b.days} type="button" className="rg-break" onClick={() => selfExclude(b.days)} disabled={excluding !== null}>
+                    {excluding === b.days ? <Loader2 size={15} className="rg-spin" /> : b.label}
+                  </button>
+                ))}
+              </div>
+            </section>
+          </>
+        )}
 
-      {msg && (
-        <section style={{ padding: '16px 16px 0' }}>
-          <div className="rg-result" style={{ borderColor: msg.ok ? `${WIN}88` : `${BRAND}88`, color: msg.ok ? WIN : '#ff8089', background: msg.ok ? `${WIN}14` : `${BRAND}14` }}>
+        {msg && (
+          <div className={`rg-result ${msg.ok ? 'ok' : 'err'}`}>
             {msg.ok ? <CheckCircle2 size={18} /> : <AlertCircle size={18} />}<span>{msg.text}</span>
           </div>
-        </section>
-      )}
+        )}
 
-      <section style={{ padding: '24px 16px 0', textAlign: 'center' }}>
-        <p style={{ fontSize: 10.5, color: t.colors.text.muted, lineHeight: 1.6 }}>
+        <p className="rg-foot">
           18+ · If gambling stops being fun, take a break. For confidential support, contact a gambling-help service in your country.
         </p>
-      </section>
+        <p className="rg-social">Free-to-play · coins have no monetary value and cannot be withdrawn or exchanged for cash · 18+</p>
+      </div>
     </div>
   );
 }
@@ -171,28 +163,71 @@ function Styles() {
   return (
     <style>{`
       @keyframes rg-spin { to { transform: rotate(360deg); } }
+      @keyframes rg-sweep { 0%,74% { transform: translateX(-150%); } 90%,100% { transform: translateX(150%); } }
       .rg-spin { animation: rg-spin 1s linear infinite; }
-      .rg-card { background: linear-gradient(180deg, #0e2c1c, #0b2417); border: 1px solid rgba(107,245,163,0.28); border-radius: 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 10px 24px -10px rgba(0,0,0,0.6); }
-      .rg-note-row { padding: 14px 16px 6px; text-align: center; }
-      .rg-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: linear-gradient(180deg, #d6ffe9, #35d98a 45%, #0b7a3f); color: #06301c; font-size: 10px; font-weight: 900; letter-spacing: 1.2px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); }
-      .rg-note { margin: 8px 0 0; font-size: 11px; color: rgba(255,255,255,0.55); }
-      /* c7p-sec header inside a padded section — reset the shared top margin */
-      .rg-sec { margin: 4px 0 11px; }
+
+      .rg-page { background:
+        radial-gradient(90% 38% at 50% -6%, rgba(240,201,74,0.09), transparent 55%),
+        radial-gradient(120% 60% at 50% -8%, rgba(33,86,60,0.55), transparent 58%); }
+      .rg-wrap { width: 100%; max-width: 560px; margin: 0 auto; padding: 14px 16px 0; }
+
+      /* Shield hero — gold-framed emerald cabinet + sheen sweep */
+      .rg-hero { position: relative; overflow: hidden; text-align: center; padding: 22px 18px 18px; border-radius: 22px; margin-bottom: 8px; border: 1px solid transparent;
+        background: radial-gradient(130% 120% at 50% 0%, rgba(240,201,74,0.16), transparent 56%), radial-gradient(120% 120% at 50% 8%, rgba(46,224,138,0.14), transparent 60%), linear-gradient(160deg,#123f29,#06180f);
+        box-shadow: inset 0 0 0 1.4px rgba(240,201,74,0.46), inset 0 1.6px 0 rgba(255,255,255,0.22), inset 0 0 30px rgba(46,224,138,0.08), 0 0 26px -8px rgba(240,201,74,0.42), 0 24px 48px -22px rgba(0,0,0,0.88); }
+      .rg-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 42%, rgba(255,244,207,0.13) 50%, transparent 58%); transform: translateX(-150%); animation: rg-sweep 7s ease-in-out infinite; }
+      .rg-hero-ic { position: relative; z-index: 1; width: 58px; height: 58px; margin: 0 auto 10px; border-radius: 17px; display: grid; place-items: center; color: #3a2708;
+        background: linear-gradient(180deg,#fff4cf,#f0c94a 55%,#c68a2e); box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.7), inset 0 -3px 7px rgba(120,74,20,0.22), 0 0 20px -3px rgba(240,201,74,0.6), 0 10px 22px -10px rgba(0,0,0,0.7); }
+      .rg-badge { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border-radius: 999px; color: #e8c877; font-size: 10px; font-weight: 900; letter-spacing: 0.12em;
+        background: rgba(4,16,10,0.55); border: 1px solid rgba(240,201,74,0.24); }
+      .rg-note { position: relative; z-index: 1; margin: 10px auto 0; max-width: 340px; font-size: 12px; color: #93c3aa; line-height: 1.5; }
+
+      .rg-loading { padding: 56px; text-align: center; color: #93c3aa; }
+
+      /* Cards — gold-framed emerald cabinet */
+      .rg-card { border: 1px solid transparent; border-radius: 20px; padding: 16px; margin-top: 2px;
+        background: linear-gradient(165deg, rgba(19,60,40,0.92), rgba(6,20,13,0.96));
+        box-shadow: inset 0 0 0 1.3px rgba(240,201,74,0.38), inset 0 1.5px 0 rgba(255,255,255,0.12), inset 0 0 30px rgba(46,224,138,0.06), 0 24px 48px -28px rgba(0,0,0,0.9); }
+
+      .rg-excluded { display: flex; gap: 12px; align-items: flex-start; margin-top: 10px; border: 1px solid transparent; border-radius: 20px; padding: 18px;
+        background: radial-gradient(130% 120% at 100% 0%, rgba(255,107,125,0.15), transparent 60%), linear-gradient(165deg, rgba(19,60,40,0.92), rgba(6,20,13,0.96));
+        box-shadow: inset 0 0 0 1.3px rgba(255,107,125,0.5), inset 0 1.5px 0 rgba(255,255,255,0.08), 0 0 22px -10px rgba(255,107,125,0.4), 0 24px 48px -28px rgba(0,0,0,0.9); }
+      .rg-excluded-ic { color: #ff6b7d; flex-shrink: 0; }
+      .rg-excluded-t { font-size: 16px; font-weight: 800; color: #ffd7dd; }
+      .rg-excluded-s { font-size: 12.5px; color: #93c3aa; margin-top: 5px; line-height: 1.5; }
+      .rg-excluded-s b { color: #f0fff7; font-weight: 800; }
+
+      /* c7p-sec header — tighten the shared top margin */
+      .rg-sec { margin: 18px 2px 10px; }
+
       .rg-tile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      /* Tile surface comes from shared .c7p-glass; keep only shape/type + active state */
-      .rg-tile { padding: 13px 4px; border-radius: 12px; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; }
-      .rg-save { width: 100%; }
-      .rg-tile[data-active="true"] { border-color: #35d98a; color: #06301c; background: radial-gradient(120% 100% at 50% 12%, rgba(255,255,255,0.7), transparent 52%), linear-gradient(180deg, #d6ffe9, #35d98a 45%, #0b7a3f); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); }
-      .rg-input { width: 100%; background: rgba(0,0,0,0.3); border: 1px solid rgba(107,245,163,0.25); border-radius: 12px; padding: 13px 14px; color: #fff; font-size: 16px; font-weight: 600; outline: none; font-family: inherit; }
+      .rg-tile { padding: 13px 4px; border-radius: 12px; border: 1px solid rgba(240,201,74,0.24); background: rgba(4,16,10,0.55); color: #eafff4; font-size: 13px; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; }
+      .rg-tile[data-active="true"] { border-color: transparent; color: #04180e; background: linear-gradient(180deg,#9ffcc4,#2ee08a 55%,#0e7a4a); box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.5), 0 0 14px -4px rgba(46,224,138,0.6); }
+      .rg-input { width: 100%; margin-top: 10px; background: rgba(4,16,10,0.6); border: 1px solid rgba(240,201,74,0.24); border-radius: 11px; padding: 12px 13px; color: #f0fff7; font-size: 16px; font-weight: 600; outline: none; font-family: inherit; transition: border-color .15s, box-shadow .15s; }
       .rg-input:focus { border-color: #2ee08a; box-shadow: 0 0 0 3px rgba(46,224,138,0.18); }
-      .rg-btn { width: 100%; padding: 14px; border-radius: 12px; border: none; font-size: 15px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; }
-      .rg-btn--primary { background: radial-gradient(120% 100% at 50% 12%, rgba(255,255,255,0.7), transparent 52%), linear-gradient(180deg, #d6ffe9, #35d98a 45%, #0b7a3f); color: #06301c; box-shadow: 0 5px 0 #095e30, inset 0 1px 0 rgba(255,255,255,0.7); }
-      .rg-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-      .rg-hint { font-size: 11px; color: rgba(255,255,255,0.5); margin: 10px 0 0; line-height: 1.5; }
+      .rg-input::placeholder { color: #5f8b76; font-weight: 500; }
+      .rg-save { width: 100%; margin-top: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px; border-radius: 13px; cursor: pointer;
+        background: linear-gradient(180deg,#9ffcc4,#2ee08a 55%,#0e7a4a); border: none; color: #04180e; font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; font-family: inherit;
+        box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.5), 0 0 16px -4px rgba(46,224,138,0.6), 0 6px 14px -6px rgba(0,0,0,0.5); }
+      .rg-save:active { transform: translateY(1px); }
+      .rg-save:disabled { opacity: 0.6; cursor: default; }
+      .rg-hint { font-size: 11.5px; color: #93c3aa; margin: 12px 0 0; line-height: 1.5; }
+      .rg-hint b { color: #f0fff7; font-weight: 800; }
+      .rg-hint-top { margin: 0 0 12px; }
+
       .rg-break-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-      .rg-break { padding: 14px; border-radius: 12px; border: 1px solid rgba(224,43,60,0.35); background: rgba(224,43,60,0.08); color: #ff8089; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; }
+      .rg-break { padding: 14px; border-radius: 12px; border: 1px solid rgba(255,107,125,0.45); background: rgba(255,107,125,0.1); color: #ff97a5; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; }
+      .rg-break:active { transform: translateY(1px); }
       .rg-break:disabled { opacity: 0.5; cursor: not-allowed; }
-      .rg-result { display: flex; align-items: center; gap: 10px; padding: 13px 14px; border-radius: 12px; border: 1px solid; font-size: 13px; font-weight: 600; }
+
+      .rg-result { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 13px 14px; border-radius: 13px; border: 1px solid; font-size: 13px; font-weight: 600; }
+      .rg-result.ok { border-color: rgba(46,224,138,0.45); color: #2ee08a; background: rgba(46,224,138,0.1); }
+      .rg-result.err { border-color: rgba(255,107,125,0.45); color: #ff97a5; background: rgba(255,107,125,0.1); }
+
+      .rg-foot { margin: 24px 0 0; text-align: center; font-size: 11px; color: #93c3aa; line-height: 1.6; }
+      .rg-social { margin: 10px 0 0; text-align: center; font-size: 10.5px; color: #8fb3a1; line-height: 1.5; letter-spacing: 0.1px; }
+
+      @media (prefers-reduced-motion: reduce) { .rg-hero::after { animation: none; } .rg-save:active, .rg-break:active { transform: none; } }
     `}</style>
   );
 }
