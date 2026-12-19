@@ -163,7 +163,8 @@ const CSS = `
 .ig.ige * { box-sizing:border-box; }
 .ige .ig-top { position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:10px;
   height:54px; padding:0 12px; background:linear-gradient(180deg, rgba(9,32,20,0.92), rgba(9,32,20,0.6));
-  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid var(--hair); }
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid var(--hair);
+  box-shadow:0 1px 0 rgba(240,201,74,0.22), 0 10px 24px -16px rgba(0,0,0,0.7); }
 .ige-back { background:none; border:none; color:#d6ffe9; display:grid; place-items:center; cursor:pointer; padding:6px; }
 .ige-main { max-width:560px; margin:0 auto; padding:14px 12px; }
 
