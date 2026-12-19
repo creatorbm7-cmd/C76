@@ -23,6 +23,11 @@ export function C7IconDefs() {
         <linearGradient id="c7i-emer" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#9ff6c6" /><stop offset="50%" stopColor="#33d98a" /><stop offset="100%" stopColor="#0c7a49" />
         </linearGradient>
+        <linearGradient id="c7i-ruby" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#ffd3de" /><stop offset="50%" stopColor="#ff5a7e" /><stop offset="100%" stopColor="#b31446" /></linearGradient>
+        <linearGradient id="c7i-sapph" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#cfe6ff" /><stop offset="50%" stopColor="#4aa0ff" /><stop offset="100%" stopColor="#1150bd" /></linearGradient>
+        <linearGradient id="c7i-violet" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#ecdcff" /><stop offset="50%" stopColor="#9a6cff" /><stop offset="100%" stopColor="#5a2db0" /></linearGradient>
+        <linearGradient id="c7i-amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#ffe6ad" /><stop offset="50%" stopColor="#ff9e3d" /><stop offset="100%" stopColor="#cf5f08" /></linearGradient>
+        <linearGradient id="c7i-cyan" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#c4fff6" /><stop offset="50%" stopColor="#30e0cf" /><stop offset="100%" stopColor="#0a8f86" /></linearGradient>
       </defs>
     </svg>
   );
@@ -30,6 +35,11 @@ export function C7IconDefs() {
 
 const OUT = "#4a3206";
 const OUTE = "#063f27";
+const OUTR = "#6e0a28";   // ruby outline
+const OUTB = "#0a2a66";   // sapphire outline
+const OUTV = "#3a166e";   // violet outline
+const OUTA = "#6e3406";   // amber outline
+const OUTC = "#064a44";   // cyan outline
 const sw = 1.3;
 const GLOSS = "rgba(255,255,255,0.55)";
 
@@ -49,9 +59,9 @@ const P: Record<string, JSX.Element> = {
     <text x="17" y="12.2" textAnchor="middle" fontFamily="Arial Black" fontSize="4.4" fontWeight="900" fill="#8a560a">C74</text>
   </>),
   gem: (<>
-    <path d="M5 9.5 8 5h8l3 4.5-7 9.5z" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth={sw} strokeLinejoin="round" />
-    <path d="M8 5h8l-2 4.5H10z" fill="#bff5d8" opacity="0.55" />
-    <path d="M5 9.5h14" stroke={OUTE} strokeWidth="1" /><path d="M12 9.5v9.5" stroke={OUTE} strokeWidth="0.9" />
+    <path d="M5 9.5 8 5h8l3 4.5-7 9.5z" fill="url(#c7i-cyan)" stroke={OUTC} strokeWidth={sw} strokeLinejoin="round" />
+    <path d="M8 5h8l-2 4.5H10z" fill="#d4fff8" opacity="0.6" />
+    <path d="M5 9.5h14" stroke={OUTC} strokeWidth="1" /><path d="M12 9.5v9.5" stroke={OUTC} strokeWidth="0.9" />
   </>),
   crown: (<>
     <path d="M3.5 18 5 7l4 5 3-6.5 3 6.5 4-5 1.5 11z" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
@@ -65,7 +75,7 @@ const P: Record<string, JSX.Element> = {
     <circle cx="12" cy="8" r="2.3" fill="#ff5a6a" stroke={OUT} strokeWidth="0.9" />
   </>),
   gift: (<>
-    <rect x="4.5" y="10" width="15" height="10" rx="1.6" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth={sw} />
+    <rect x="4.5" y="10" width="15" height="10" rx="1.6" fill="url(#c7i-ruby)" stroke={OUTR} strokeWidth={sw} />
     <rect x="3.5" y="7" width="17" height="4" rx="1.4" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} />
     <rect x="10.3" y="7" width="3.4" height="13" fill="url(#c7i-gold)" stroke={OUT} strokeWidth="0.8" />
     <path d="M12 7C9.5 4 6.5 4.4 7.4 6.7 8 8.2 10.4 7.2 12 7Z" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
@@ -85,18 +95,18 @@ const P: Record<string, JSX.Element> = {
     <path d="M7.5 12q4.5-2 9 0" fill="none" stroke={GLOSS} strokeWidth="0.9" strokeLinecap="round" />
   </>),
   shield: (<>
-    <path d="M12 3 5 5.5V11c0 5 3.4 8 7 9.5 3.6-1.5 7-4.5 7-9.5V5.5z" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
-    <path d="M12 4.5 6.4 6.6v4.4c0 4 2.7 6.4 5.6 7.6 2.9-1.2 5.6-3.6 5.6-7.6V6.6z" fill="url(#c7i-emer)" opacity="0.9" />
+    <path d="M12 3 5 5.5V11c0 5 3.4 8 7 9.5 3.6-1.5 7-4.5 7-9.5V5.5z" fill="url(#c7i-sapph)" stroke={OUTB} strokeWidth={sw} strokeLinejoin="round" />
+    <path d="M12 4.5 6.4 6.6v4.4c0 4 2.7 6.4 5.6 7.6 2.9-1.2 5.6-3.6 5.6-7.6V6.6z" fill="url(#c7i-cyan)" opacity="0.85" />
     <path d="M9 12l2.2 2.2L15.5 10" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
   </>),
   chart: (<>
-    <rect x="4" y="12" width="4" height="7" rx="1" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth={sw} />
+    <rect x="4" y="12" width="4" height="7" rx="1" fill="url(#c7i-sapph)" stroke={OUTB} strokeWidth={sw} />
     <rect x="10" y="8" width="4" height="11" rx="1" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} />
-    <rect x="16" y="5" width="4" height="14" rx="1" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth={sw} />
+    <rect x="16" y="5" width="4" height="14" rx="1" fill="url(#c7i-violet)" stroke={OUTV} strokeWidth={sw} />
   </>),
   gear: (<>
-    <path d="M12 2.5l1.4 2.1 2.4-.6.5 2.4 2.4.9-1 2.2 1.6 1.9-1.6 1.9 1 2.2-2.4.9-.5 2.4-2.4-.6L12 21.5l-1.4-2.1-2.4.6-.5-2.4-2.4-.9 1-2.2L3.7 12l1.6-1.9-1-2.2 2.4-.9.5-2.4 2.4.6z" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
-    <circle cx="12" cy="12" r="4" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth="1.1" />
+    <path d="M12 2.5l1.4 2.1 2.4-.6.5 2.4 2.4.9-1 2.2 1.6 1.9-1.6 1.9 1 2.2-2.4.9-.5 2.4-2.4-.6L12 21.5l-1.4-2.1-2.4.6-.5-2.4-2.4-.9 1-2.2L3.7 12l1.6-1.9-1-2.2 2.4-.9.5-2.4 2.4.6z" fill="url(#c7i-violet)" stroke={OUTV} strokeWidth={sw} strokeLinejoin="round" />
+    <circle cx="12" cy="12" r="4" fill="url(#c7i-sapph)" stroke={OUTB} strokeWidth="1.1" />
     <circle cx="12" cy="12" r="1.7" fill="#053" />
   </>),
   bell: (<>
@@ -108,13 +118,13 @@ const P: Record<string, JSX.Element> = {
   users: (<>
     <circle cx="9" cy="8.5" r="3.6" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} />
     <path d="M2.5 20c0-3.6 3-5.5 6.5-5.5s6.5 1.9 6.5 5.5z" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
-    <circle cx="17" cy="9" r="3" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth="1.1" />
-    <path d="M15 14.6c3 .2 6 2 6 5.4h-5" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth={sw} strokeLinejoin="round" />
+    <circle cx="17" cy="9" r="3" fill="url(#c7i-sapph)" stroke={OUTB} strokeWidth="1.1" />
+    <path d="M15 14.6c3 .2 6 2 6 5.4h-5" fill="url(#c7i-sapph)" stroke={OUTB} strokeWidth={sw} strokeLinejoin="round" />
   </>),
   target: (<>
-    <circle cx="12" cy="12" r="9" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} />
-    <circle cx="12" cy="12" r="6" fill="#0c3b26" /><circle cx="12" cy="12" r="3.4" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth="1" />
-    <circle cx="12" cy="12" r="1.3" fill="#ff5a6a" />
+    <circle cx="12" cy="12" r="9" fill="url(#c7i-ruby)" stroke={OUTR} strokeWidth={sw} />
+    <circle cx="12" cy="12" r="6" fill="#fff" /><circle cx="12" cy="12" r="3.4" fill="url(#c7i-ruby)" stroke={OUTR} strokeWidth="1" />
+    <circle cx="12" cy="12" r="1.3" fill="#fff" />
   </>),
   pickaxe: (<>
     <rect x="10.6" y="7" width="2.8" height="13" rx="1.3" transform="rotate(42 12 13)" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} />
@@ -144,26 +154,26 @@ const P: Record<string, JSX.Element> = {
     <path d="M12 6l1.4 2.9" stroke={GLOSS} strokeWidth="1.1" strokeLinecap="round" />
   </>),
   fire: (<>
-    <path d="M12 3c1 3-2 4-2 7 0 1.4.6 2.2 1.2 2.8C10.6 12 10 11 11 9c2 3 5 3.6 5 7a4.6 4.6 0 0 1-9.2 0C6.8 8.5 12 8 12 3z" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
-    <path d="M12 12c1.6.6 2.6 1.8 2.6 3.4a2.6 2.6 0 0 1-5.2 0c0-1 .5-1.7 1.1-2.4" fill="url(#c7i-emer)" opacity="0.85" />
+    <path d="M12 3c1 3-2 4-2 7 0 1.4.6 2.2 1.2 2.8C10.6 12 10 11 11 9c2 3 5 3.6 5 7a4.6 4.6 0 0 1-9.2 0C6.8 8.5 12 8 12 3z" fill="url(#c7i-amber)" stroke={OUTA} strokeWidth={sw} strokeLinejoin="round" />
+    <path d="M12 12c1.6.6 2.6 1.8 2.6 3.4a2.6 2.6 0 0 1-5.2 0c0-1 .5-1.7 1.1-2.4" fill="url(#c7i-gold)" opacity="0.9" />
   </>),
   rocket: (<>
-    <path d="M12 2.5c3.5 2 5 5.5 5 9l-2.5 2.5h-5L7 11.5c0-3.5 1.5-7 5-9z" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
-    <circle cx="12" cy="9" r="2" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth="1" />
-    <path d="M9.5 14 8 18l2-1 2 2 2-2 2 1-1.5-4z" fill="url(#c7i-golddk)" stroke={OUT} strokeWidth="1" strokeLinejoin="round" />
+    <path d="M12 2.5c3.5 2 5 5.5 5 9l-2.5 2.5h-5L7 11.5c0-3.5 1.5-7 5-9z" fill="url(#c7i-sapph)" stroke={OUTB} strokeWidth={sw} strokeLinejoin="round" />
+    <circle cx="12" cy="9" r="2" fill="url(#c7i-cyan)" stroke={OUTB} strokeWidth="1" />
+    <path d="M9.5 14 8 18l2-1 2 2 2-2 2 1-1.5-4z" fill="url(#c7i-amber)" stroke={OUTA} strokeWidth="1" strokeLinejoin="round" />
   </>),
   check: (<>
     <circle cx="12" cy="12" r="9" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth={sw} />
     <path d="M7.5 12.4 10.5 15.4 16.5 8.6" fill="none" stroke="#fff" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
   </>),
   calendar: (<>
-    <rect x="4" y="5.5" width="16" height="14" rx="2.4" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} />
-    <rect x="4" y="5.5" width="16" height="4" rx="2.4" fill="url(#c7i-golddk)" />
-    <rect x="7" y="11.5" width="10" height="5.5" rx="1.2" fill="#0c3b26" />
-    <circle cx="8" cy="4" r="1.2" fill={OUT} /><circle cx="16" cy="4" r="1.2" fill={OUT} />
+    <rect x="4" y="5.5" width="16" height="14" rx="2.4" fill="#f4f8ff" stroke={OUTB} strokeWidth={sw} />
+    <rect x="4" y="5.5" width="16" height="4" rx="2.4" fill="url(#c7i-sapph)" stroke={OUTB} strokeWidth="0.8" />
+    <rect x="7" y="11.5" width="10" height="5.5" rx="1.2" fill="url(#c7i-ruby)" opacity="0.85" />
+    <circle cx="8" cy="4" r="1.2" fill={OUTB} /><circle cx="16" cy="4" r="1.2" fill={OUTB} />
   </>),
   bolt: (<>
-    <path d="M13 2 5 13h5l-1 9 8-12h-5z" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
+    <path d="M13 2 5 13h5l-1 9 8-12h-5z" fill="url(#c7i-amber)" stroke={OUTA} strokeWidth={sw} strokeLinejoin="round" />
   </>),
   ladder: (<>
     <rect x="6" y="3" width="2.6" height="18" rx="1" fill="url(#c7i-gold)" stroke={OUT} strokeWidth="0.9" />
@@ -183,17 +193,17 @@ const P: Record<string, JSX.Element> = {
   </>),
   // paper plane (Telegram / send)
   send: (<>
-    <path d="M21 3 2.6 10.4l6.1 2.3z" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
-    <path d="M21 3 8.7 12.7l1.1 6.8L13.2 15z" fill="url(#c7i-golddk)" stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
+    <path d="M21 3 2.6 10.4l6.1 2.3z" fill="url(#c7i-sapph)" stroke={OUTB} strokeWidth={sw} strokeLinejoin="round" />
+    <path d="M21 3 8.7 12.7l1.1 6.8L13.2 15z" fill="#1a5fd0" stroke={OUTB} strokeWidth={sw} strokeLinejoin="round" />
     <path d="M21 3 8.7 12.7" fill="none" stroke={GLOSS} strokeWidth="0.9" strokeLinecap="round" />
   </>),
   // headset (Support)
   headset: (<>
-    <path d="M5 13v-1.5a7 7 0 0 1 14 0V13" fill="none" stroke="url(#c7i-gold)" strokeWidth="2.3" strokeLinecap="round" />
-    <rect x="3" y="12.2" width="3.8" height="6.4" rx="1.7" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth={sw} />
-    <rect x="17.2" y="12.2" width="3.8" height="6.4" rx="1.7" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth={sw} />
-    <path d="M19 18.6v.6a3 3 0 0 1-3 3h-2.3" fill="none" stroke={OUT} strokeWidth="1.5" strokeLinecap="round" />
-    <circle cx="12.6" cy="22.2" r="1.3" fill="url(#c7i-gold)" stroke={OUT} strokeWidth="0.8" />
+    <path d="M5 13v-1.5a7 7 0 0 1 14 0V13" fill="none" stroke="url(#c7i-violet)" strokeWidth="2.3" strokeLinecap="round" />
+    <rect x="3" y="12.2" width="3.8" height="6.4" rx="1.7" fill="url(#c7i-violet)" stroke={OUTV} strokeWidth={sw} />
+    <rect x="17.2" y="12.2" width="3.8" height="6.4" rx="1.7" fill="url(#c7i-violet)" stroke={OUTV} strokeWidth={sw} />
+    <path d="M19 18.6v.6a3 3 0 0 1-3 3h-2.3" fill="none" stroke={OUTV} strokeWidth="1.5" strokeLinecap="round" />
+    <circle cx="12.6" cy="22.2" r="1.3" fill="url(#c7i-cyan)" stroke={OUTV} strokeWidth="0.8" />
   </>),
   // classic bank building (Bank / savings)
   bank: (<>
@@ -220,6 +230,11 @@ export default function C7Icon({ name, size = 20, className, style, title }:
         <linearGradient id="c7i-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#fff3c8" /><stop offset="48%" stopColor="#f6c945" /><stop offset="100%" stopColor="#c6870d" /></linearGradient>
         <linearGradient id="c7i-golddk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#e9b73a" /><stop offset="100%" stopColor="#9a6a0a" /></linearGradient>
         <linearGradient id="c7i-emer" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#9ff6c6" /><stop offset="50%" stopColor="#33d98a" /><stop offset="100%" stopColor="#0c7a49" /></linearGradient>
+        <linearGradient id="c7i-ruby" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#ffd3de" /><stop offset="50%" stopColor="#ff5a7e" /><stop offset="100%" stopColor="#b31446" /></linearGradient>
+        <linearGradient id="c7i-sapph" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#cfe6ff" /><stop offset="50%" stopColor="#4aa0ff" /><stop offset="100%" stopColor="#1150bd" /></linearGradient>
+        <linearGradient id="c7i-violet" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#ecdcff" /><stop offset="50%" stopColor="#9a6cff" /><stop offset="100%" stopColor="#5a2db0" /></linearGradient>
+        <linearGradient id="c7i-amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#ffe6ad" /><stop offset="50%" stopColor="#ff9e3d" /><stop offset="100%" stopColor="#cf5f08" /></linearGradient>
+        <linearGradient id="c7i-cyan" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#c4fff6" /><stop offset="50%" stopColor="#30e0cf" /><stop offset="100%" stopColor="#0a8f86" /></linearGradient>
       </defs>
       {glyph}
     </svg>
