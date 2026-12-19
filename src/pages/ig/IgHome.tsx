@@ -60,9 +60,6 @@ export default function IgHome() {
       <header className="ig-top">
         <span className="ig-logo">C7 <b>Winners</b></span>
         <div className="ig-top-r">
-          <button className="ig-bal" onClick={() => nav("/ig/deposit")} aria-label="Balance — deposit">
-            {money(stats.balance)} <span className="ig-bal-plus"><Plus size={13} strokeWidth={3} /></span>
-          </button>
           <Link to="/ig/rewards" className="ig-ic" aria-label="Rewards"><Heart size={22} /></Link>
           <Link to="/ig/notifications" className="ig-ic" aria-label="Notifications">
             <Send size={21} />
@@ -72,6 +69,49 @@ export default function IgHome() {
       </header>
 
       <main className="ig-main">
+        {/* ── User dashboard frame ──────────────────────────────── */}
+        <section className="ig-dash" aria-label="Your dashboard">
+          <div className="ig-dash-top">
+            <button className="ig-dash-id" onClick={() => nav("/ig/profile")} aria-label="Your profile">
+              <span className="ig-dash-av">
+                <img src="/icons/v3/hdr/avatar.png" alt="" aria-hidden="true" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+              </span>
+              <span className="ig-dash-who">
+                <small>Welcome back</small>
+                <b>{pulse.rank.name} <i className="ig-dash-vip"><C7Icon name="crown" size={10} /> VIP</i></b>
+              </span>
+            </button>
+            <button className="ig-dash-bell" onClick={() => nav("/ig/vip")} aria-label="VIP tier">
+              <C7Icon name="crown" size={18} />
+            </button>
+          </div>
+
+          <button className="ig-dash-bal" onClick={() => nav("/ig/deposit")} aria-label="Play balance — add coins">
+            <span className="ig-dash-bal-k">Play balance</span>
+            <span className="ig-dash-bal-v ig-sheen">{money(stats.balance)}</span>
+            <span className="ig-dash-bal-add"><Plus size={14} strokeWidth={3} /> Add coins</span>
+          </button>
+
+          <div className="ig-dash-tiles">
+            <button className="ig-dtile" onClick={() => nav("/ig/c74")} aria-label="C74 energy">
+              <span className="ig-dtile-ic"><C7Icon name="coin" size={16} /></span>
+              <span className="ig-dtile-v">{fmtNum(pulse.energy || c74Bal)}</span>
+              <span className="ig-dtile-l">C74 Energy</span>
+            </button>
+            <button className="ig-dtile" onClick={() => nav("/ig/vip")} aria-label="VIP rank progress">
+              <span className="ig-dtile-ic"><C7Icon name="crown" size={16} /></span>
+              <span className="ig-dtile-v">{pulse.rankProgress.isMax ? "MAX" : `${Math.round(pulse.rankProgress.pct)}%`}</span>
+              <span className="ig-dtile-l">{pulse.rankProgress.isMax ? "Top tier" : `To ${pulse.rankProgress.nextName}`}</span>
+              <span className="ig-dtile-bar"><i style={{ width: `${pulse.rankProgress.pct}%` }} /></span>
+            </button>
+            <button className="ig-dtile" onClick={() => nav("/ig/mining")} aria-label="Daily streak">
+              <span className="ig-dtile-ic"><C7Icon name="pickaxe" size={16} /></span>
+              <span className="ig-dtile-v">{fmtNum(pulse.streak)}🔥</span>
+              <span className="ig-dtile-l">Day streak</span>
+            </button>
+          </div>
+        </section>
+
         {/* ── Stories rail ──────────────────────────────────────── */}
         <section className="ig-stories" aria-label="Shortcuts">
           <Link to="/ig/profile" className="ig-story">
@@ -225,6 +265,46 @@ const CSS = `
   font-size:10px; font-weight:800; display:grid; place-items:center; border:2px solid #0a2410; }
 
 .ig-main { max-width:560px; margin:0 auto; }
+
+/* User dashboard frame */
+.ig-dash { margin:12px 14px 4px; padding:13px 13px 14px; border-radius:20px;
+  background:linear-gradient(180deg, rgba(20,78,50,0.96), rgba(8,34,21,0.96));
+  border:1px solid var(--hair); box-shadow:inset 0 1px 0 rgba(246,230,176,0.16), 0 18px 34px -22px rgba(0,0,0,0.85); }
+.ig-dash-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.ig-dash-id { display:inline-flex; align-items:center; gap:11px; background:none; border:0; padding:0; cursor:pointer; text-align:left; }
+.ig-dash-av { width:42px; height:42px; border-radius:50%; display:grid; place-items:center; overflow:hidden; flex:none;
+  background:radial-gradient(120% 120% at 50% 20%, #1a5c3b, #0a2a1a); border:2px solid var(--gold);
+  box-shadow:0 0 0 2px rgba(7,32,20,0.9), 0 0 14px -4px rgba(240,201,74,0.6); }
+.ig-dash-av img { width:100%; height:100%; object-fit:cover; }
+.ig-dash-who { display:flex; flex-direction:column; line-height:1.15; }
+.ig-dash-who small { font-size:11px; font-weight:600; color:var(--mut); letter-spacing:.2px; }
+.ig-dash-who b { font-size:16px; font-weight:800; color:#f3ffe9; display:inline-flex; align-items:center; gap:6px; }
+.ig-dash-vip { display:inline-flex; align-items:center; gap:3px; font-size:9.5px; font-weight:800; font-style:normal; letter-spacing:.4px;
+  color:#0a2410; padding:2px 7px; border-radius:999px; background:radial-gradient(120% 120% at 50% 20%, #fff3c8, #f0c94a 55%, #c68a2e);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.6); }
+.ig-dash-bell { width:38px; height:38px; flex:none; display:grid; place-items:center; border-radius:50%; cursor:pointer;
+  color:var(--gold); background:linear-gradient(180deg, rgba(18,73,47,0.9), rgba(7,32,20,0.9)); border:1px solid var(--hair);
+  box-shadow:inset 0 1px 0 rgba(246,230,176,0.14); }
+.ig-dash-bal { display:flex; flex-direction:column; align-items:flex-start; gap:1px; width:100%; margin-top:12px; cursor:pointer; text-align:left;
+  padding:12px 14px; border-radius:15px; position:relative; overflow:hidden;
+  background:linear-gradient(135deg, rgba(10,42,26,0.9), rgba(6,26,16,0.9)); border:1px solid var(--hair);
+  box-shadow:inset 0 1px 0 rgba(246,230,176,0.12); }
+.ig-dash-bal-k { font-size:11px; font-weight:700; color:var(--mut); letter-spacing:.3px; text-transform:uppercase; }
+.ig-dash-bal-v { font-size:28px; font-weight:900; color:#fff8e0; letter-spacing:-.5px; font-variant-numeric:tabular-nums; line-height:1.1; }
+.ig-dash-bal-add { position:absolute; right:12px; top:50%; transform:translateY(-50%); display:inline-flex; align-items:center; gap:5px;
+  font-size:12px; font-weight:800; color:#0a2410; padding:7px 12px; border-radius:999px;
+  background:radial-gradient(120% 120% at 50% 20%, #fff3c8, #f0c94a 55%, #c68a2e); box-shadow:inset 0 1px 0 rgba(255,255,255,0.6); }
+.ig-dash-tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:10px; }
+.ig-dtile { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:2px; cursor:pointer; text-align:left;
+  padding:10px 11px 11px; border-radius:14px; overflow:hidden;
+  background:linear-gradient(180deg, rgba(13,52,33,0.9), rgba(7,30,19,0.9)); border:1px solid var(--hair);
+  box-shadow:inset 0 1px 0 rgba(246,230,176,0.1); }
+.ig-dtile-ic { display:grid; place-items:center; width:26px; height:26px; border-radius:9px; color:var(--gold);
+  background:rgba(240,201,74,0.1); border:1px solid rgba(240,201,74,0.22); margin-bottom:3px; }
+.ig-dtile-v { font-size:15px; font-weight:900; color:#f3ffe9; font-variant-numeric:tabular-nums; line-height:1.05; }
+.ig-dtile-l { font-size:10px; font-weight:600; color:var(--mut); letter-spacing:.1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+.ig-dtile-bar { position:absolute; left:11px; right:11px; bottom:6px; height:3px; border-radius:999px; background:rgba(240,201,74,0.14); overflow:hidden; }
+.ig-dtile-bar i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#f7d868,#e0a93a); }
 
 /* Stories */
 .ig-stories { display:flex; gap:14px; overflow-x:auto; padding:13px 14px; border-bottom:1px solid var(--hair); scrollbar-width:none; }
