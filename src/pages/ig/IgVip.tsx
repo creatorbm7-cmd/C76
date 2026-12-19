@@ -147,7 +147,8 @@ const CSS = `
 .ig-ttl { font-size:18px; font-weight:800; letter-spacing:.01em; background:linear-gradient(180deg,var(--gold-lite),var(--gold) 55%,var(--gold-deep)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 .ig-main { max-width:560px; margin:0 auto; }
 .igvip-main { padding:18px 16px; display:flex; flex-direction:column; gap:15px; }
-.ige-hero img { filter:saturate(1.12) contrast(1.06) brightness(1.03) drop-shadow(0 6px 14px rgba(0,0,0,0.5)) drop-shadow(0 0 18px rgba(240,201,74,0.45)); }
+.ige-hero { text-align:center; margin:-2px 0 1px; }
+.ige-hero img { max-width:112px; height:auto; filter:saturate(1.12) contrast(1.06) brightness(1.03) drop-shadow(0 6px 14px rgba(0,0,0,0.5)) drop-shadow(0 0 18px rgba(240,201,74,0.45)); }
 
 /* Hero — luxury gold cabinet + cinematic emerald ring */
 .igvip-hero { position:relative; overflow:hidden; padding:24px 18px 20px; text-align:center; border-radius:20px;

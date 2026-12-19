@@ -97,10 +97,11 @@ export default function IgBonuses() {
       <header className="ig-top">
         <button className="igbon-back" onClick={() => (window.history.length > 1 ? navigate(-1) : navigate("/ig/rewards"))} aria-label="Back"><ArrowLeft size={22} /></button>
         <span className="ig-ttl">Promotions</span>
-        <span style={{ width: 22 }} />
+        <span className="igbon-top-sp" />
       </header>
 
       <main className="ig-main igbon-main">
+        <div className="ige-hero"><img src="/icons/v2/rewards.png" alt="" aria-hidden="true" onError={(e) => { e.currentTarget.style.display = "none"; }} /></div>
         {/* Balance + at-a-glance stats */}
         <section className="igbon-stats">
           <div className="igbon-stat">
@@ -232,88 +233,114 @@ export default function IgBonuses() {
 }
 
 const CSS = `
-.ig { --bg:#07130d; --card:#103524; --card2:#12492f; --line:rgba(240,201,74,0.26); --ink:#eafff4; --mut:#93c3aa; --grn:#2ee08a; --grn2:#0e7a4a; --gold:#f0c94a; --gold3:#c68a2e; --loss:#ff6b7d;
-  min-height:100dvh; color:var(--ink); font-family:Inter,system-ui,-apple-system,sans-serif; padding-bottom:76px;
-  background: radial-gradient(120% 70% at 50% -8%, rgba(33,86,60,0.9) 0%, transparent 55%), linear-gradient(180deg,#0d3d28 0%, #072517 46%, #04160d 100%); background-attachment:fixed; }
+.ig { --ink:#f0fff7; --mut:#83b39c; --faint:#5f8b76; --grn:#2ee08a; --grn2:#0e7a4a;
+  --gold:#f0c94a; --gold-lite:#fff4cf; --gold-deep:#c68a2e; --antique:#e8c877; --loss:#ff6b7d;
+  --line:rgba(240,201,74,0.22); --hair:rgba(255,255,255,0.06);
+  min-height:100vh; color:var(--ink); font-family:Inter,system-ui,-apple-system,sans-serif;
+  padding-bottom:calc(78px + env(safe-area-inset-bottom,0px)); -webkit-tap-highlight-color:transparent;
+  background:
+    radial-gradient(90% 40% at 50% -6%, rgba(240,201,74,.10), transparent 55%),
+    radial-gradient(120% 65% at 50% -4%, rgba(33,86,60,.82), transparent 58%),
+    linear-gradient(180deg,#0c3320 0%, #06170e 46%, #030b07 100%); background-attachment:fixed; }
 .ig * { box-sizing:border-box; }
-.ig-top { position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; height:52px; padding:0 12px;
-  background:linear-gradient(180deg, rgba(9,32,20,0.92), rgba(9,32,20,0.62)); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
-.igbon-back { background:none; border:none; color:#d6ffe9; cursor:pointer; display:grid; place-items:center; width:40px; height:40px; }
-.ig-ttl { font-size:18px; font-weight:800; color:#f3ffe9; }
+.ig-top { position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; height:54px; padding:0 8px 0 12px;
+  background:linear-gradient(180deg, rgba(7,24,15,.95), rgba(7,24,15,.5)); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line); box-shadow:0 1px 0 rgba(240,201,74,.16), 0 10px 26px -18px rgba(0,0,0,.8); }
+.igbon-back { background:none; border:none; color:#cdead9; cursor:pointer; display:grid; place-items:center; width:38px; height:38px; border-radius:11px; transition:background .18s, transform .12s; }
+.igbon-back:hover { background:rgba(255,255,255,.05); } .igbon-back:active { transform:scale(.9); }
+.igbon-top-sp { width:38px; }
+.ig-ttl { font-size:18px; font-weight:800; letter-spacing:.01em; background:linear-gradient(180deg,var(--gold-lite),var(--gold) 55%,var(--gold-deep)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 .ig-main { max-width:560px; margin:0 auto; }
-.igbon-main { padding:14px 12px; display:flex; flex-direction:column; gap:12px; }
+.igbon-main { padding:16px 12px; display:flex; flex-direction:column; gap:13px; }
+.ige-hero { text-align:center; margin:-2px 0 1px; }
+.ige-hero img { max-width:100px; height:auto; filter:saturate(1.12) contrast(1.06) brightness(1.03) drop-shadow(0 6px 14px rgba(0,0,0,0.5)) drop-shadow(0 0 18px rgba(240,201,74,0.45)); }
 
 .grn { color:var(--grn); }
 .mut { color:var(--mut); }
 
+/* At-a-glance stats — gold-framed emerald cabinet tiles */
 .igbon-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
-.igbon-stat { background:linear-gradient(180deg, rgba(18,63,41,0.9), rgba(8,30,19,0.92)); border:1px solid var(--line); border-radius:14px; padding:12px 10px;
-  box-shadow:inset 0 1px 0 rgba(246,230,176,0.1), 0 14px 34px -18px rgba(0,0,0,0.8); }
+.igbon-stat { border:1px solid transparent; border-radius:15px; padding:13px 10px; text-align:center;
+  background:linear-gradient(165deg, rgba(19,60,40,.9), rgba(6,20,13,.95));
+  box-shadow:inset 0 0 0 1.2px rgba(240,201,74,.32), inset 0 1.4px 0 rgba(255,255,255,.1), 0 20px 40px -28px rgba(0,0,0,.9); }
 .igbon-stat-l { font-size:9.5px; text-transform:uppercase; letter-spacing:0.9px; color:var(--mut); font-weight:800; }
-.igbon-stat-v { font-size:20px; font-weight:900; margin-top:4px; color:#f3ffe9; font-variant-numeric:tabular-nums; }
+.igbon-stat-v { font-size:20px; font-weight:900; margin-top:4px; color:var(--ink); font-variant-numeric:tabular-nums; }
 
-/* Balance — hero row: emerald glow + one controlled gold glint, gold-gradient value */
-.igbon-bal { position:relative; overflow:hidden; display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border:1px solid var(--line); border-radius:16px;
-  background:radial-gradient(120% 120% at 0% 0%, rgba(240,201,74,0.14), transparent 55%), linear-gradient(160deg,#12492f,#06180f);
-  box-shadow:inset 0 1px 0 rgba(246,230,176,0.1), 0 14px 34px -18px rgba(0,0,0,0.8); }
+/* Balance — hero row: emerald cabinet + one controlled gold glint, gold-gradient value */
+.igbon-bal { position:relative; overflow:hidden; display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border:1px solid transparent; border-radius:16px;
+  background:radial-gradient(120% 120% at 0% 0%, rgba(240,201,74,0.14), transparent 55%), linear-gradient(160deg, rgba(18,73,47,.95), rgba(6,24,15,.96));
+  box-shadow:inset 0 0 0 1.3px rgba(240,201,74,.4), inset 0 1.5px 0 rgba(255,255,255,.13), inset 0 0 28px rgba(46,224,138,.07), 0 22px 44px -24px rgba(0,0,0,.88); }
 .igbon-bal::after { content:""; position:absolute; inset:0; pointer-events:none;
-  background:linear-gradient(105deg, transparent 40%, rgba(246,230,176,0.1) 50%, transparent 60%); }
+  background:linear-gradient(105deg, transparent 42%, rgba(246,230,176,0.14) 50%, transparent 58%); transform:translateX(-150%); animation:igbon-sweep 6.5s ease-in-out infinite; }
 .igbon-bal-l { font-size:11px; text-transform:uppercase; letter-spacing:0.8px; font-weight:800; color:var(--mut); z-index:1; }
 .igbon-bal-v { font-size:18px; font-weight:900; font-variant-numeric:tabular-nums; z-index:1;
-  background:linear-gradient(180deg,#fff6d5,#f0c94a 60%,#c68a2e); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  background:linear-gradient(180deg,var(--gold-lite),var(--gold) 60%,var(--gold-deep)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 
 .igbon-tabs { display:flex; gap:7px; }
-.igbon-tab { flex:1; min-height:40px; padding:8px 6px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; color:#eafff4; border:1px solid var(--line); background:rgba(9,32,20,0.6); font-family:inherit; }
-.igbon-tab.on { color:#0a2410; border-color:transparent; background:linear-gradient(180deg,#9ffcc4,#2ee08a 55%,#0e7a4a); box-shadow:inset 0 1px 0 rgba(255,255,255,0.5); }
+.igbon-tab { flex:1; min-height:42px; padding:9px 6px; border-radius:999px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; color:var(--ink); border:1px solid var(--line); background:rgba(4,16,10,.55); font-family:inherit; transition:transform .12s, background .16s; }
+.igbon-tab:active { transform:translateY(1px); }
+.igbon-tab.on { color:#0a2410; border-color:transparent; background:linear-gradient(180deg,#9ffcc4,#2ee08a 55%,#0e7a4a); box-shadow:inset 0 1px 0 rgba(255,255,255,0.5), 0 0 14px -4px rgba(46,224,138,.5); }
 .igbon-tab-c { display:inline-block; margin-left:6px; font-size:10px; font-weight:800; padding:1px 6px; border-radius:999px; background:rgba(0,0,0,0.24); }
 .igbon-tab.on .igbon-tab-c { background:rgba(10,36,16,0.24); }
 
 .igbon-list { display:flex; flex-direction:column; gap:10px; }
 
-.igbon-card { background:linear-gradient(180deg, rgba(18,63,41,0.9), rgba(8,30,19,0.92)); border:1px solid var(--line); border-radius:16px; padding:14px;
-  box-shadow:inset 0 1px 0 rgba(246,230,176,0.1), 0 14px 34px -18px rgba(0,0,0,0.8); }
-.igbon-card--gold { position:relative; overflow:hidden; border-color:rgba(240,201,74,0.4);
-  background:radial-gradient(120% 120% at 100% 0%, rgba(240,201,74,0.12), transparent 55%), linear-gradient(160deg,#12492f,#06180f); }
+/* Cards — gold-framed emerald cabinet (matches Rewards / VIP) */
+.igbon-card { position:relative; border:1px solid transparent; border-radius:18px; padding:14px;
+  background:linear-gradient(165deg, rgba(19,60,40,.9), rgba(6,20,13,.95));
+  box-shadow:inset 0 0 0 1.2px rgba(240,201,74,.32), inset 0 1.4px 0 rgba(255,255,255,.11), 0 22px 44px -26px rgba(0,0,0,.88); }
+.igbon-card--gold { overflow:hidden;
+  background:radial-gradient(130% 130% at 100% 0%, rgba(240,201,74,.14), transparent 56%), linear-gradient(165deg, rgba(22,68,44,.94), rgba(7,22,14,.96));
+  box-shadow:inset 0 0 0 1.4px rgba(240,201,74,.55), inset 0 1.5px 0 rgba(255,255,255,.16), inset 0 0 26px rgba(46,224,138,.09), 0 0 22px -8px rgba(240,201,74,.45), 0 22px 44px -24px rgba(0,0,0,.88); }
 .igbon-card--gold::after { content:""; position:absolute; inset:0; pointer-events:none;
-  background:linear-gradient(105deg, transparent 42%, rgba(246,230,176,0.09) 50%, transparent 58%); }
+  background:linear-gradient(105deg, transparent 44%, rgba(255,244,207,0.12) 50%, transparent 56%); transform:translateX(-160%); animation:igbon-sweep 6.5s ease-in-out infinite; }
 .igbon-card-top { position:relative; z-index:1; display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
 .igbon-card-top--center { align-items:center; }
 .igbon-card-hd { min-width:0; flex:1; }
-.igbon-card-name-row { display:flex; align-items:center; gap:8px; }
-.igbon-gift { color:#ffe9a8; flex-shrink:0; }
-.igbon-card-name { font-size:14px; font-weight:900; color:#f3ffe9; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.igbon-card-name-row { display:flex; align-items:center; gap:9px; }
+.igbon-gift { color:#ffe9a8; flex-shrink:0; filter:drop-shadow(0 0 8px rgba(240,201,74,.45)); }
+.igbon-card-name { font-size:14.5px; font-weight:900; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; letter-spacing:-.005em; }
 .igbon-mini { font-size:10px; text-transform:uppercase; letter-spacing:0.8px; color:var(--mut); font-weight:800; margin-top:3px; }
 .igbon-amt { font-size:16px; font-weight:900; font-variant-numeric:tabular-nums; flex-shrink:0; }
 
-.igbon-terms { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; font-size:10px; text-transform:uppercase; letter-spacing:0.5px; color:var(--mut); font-weight:700; }
+.igbon-terms { display:flex; flex-wrap:wrap; gap:12px; margin-top:9px; font-size:10px; text-transform:uppercase; letter-spacing:0.5px; color:var(--mut); font-weight:700; }
 .igbon-terms b { font-weight:900; }
 
 /* Primary CTA — emerald bevel */
 .igbon-claim { flex-shrink:0; min-height:40px; padding:10px 18px; border-radius:11px; border:none; cursor:pointer; font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase; color:#0a2410; font-family:inherit;
-  background:linear-gradient(180deg,#9ffcc4,#2ee08a 55%,#0e7a4a); box-shadow:inset 0 1px 0 rgba(255,255,255,0.5), 0 6px 14px -6px rgba(46,224,138,0.5); }
+  background:linear-gradient(180deg,#9ffcc4,#2ee08a 55%,#0e7a4a); box-shadow:inset 0 1px 0 rgba(255,255,255,0.5), 0 0 14px -4px rgba(46,224,138,.6), 0 6px 14px -6px rgba(0,0,0,.5); transition:transform .12s, filter .12s; }
+.igbon-claim:hover { filter:brightness(1.04); }
 .igbon-claim:active { transform:translateY(1px); }
-.igbon-claim:disabled { opacity:0.5; cursor:default; background:rgba(9,32,20,0.6); border:1px solid var(--line); color:var(--mut); box-shadow:none; transform:none; }
+.igbon-claim:disabled { opacity:0.6; cursor:default; background:rgba(4,16,10,.55); border:1px solid var(--line); color:var(--mut); box-shadow:none; transform:none; filter:none; }
 
 .igbon-prog-wrap { position:relative; z-index:1; margin-top:12px; }
 .igbon-prog-row { display:flex; justify-content:space-between; font-size:10px; color:var(--mut); margin-bottom:5px; font-weight:700; font-variant-numeric:tabular-nums; }
-.igbon-prog { height:7px; border-radius:999px; overflow:hidden; background:rgba(0,0,0,0.35); border:1px solid rgba(240,201,74,0.14); }
-.igbon-prog > div { height:100%; background:linear-gradient(90deg,#0e7a4a,#2ee08a); box-shadow:0 0 10px -2px rgba(46,224,138,0.6); transition:width 0.4s ease; }
+.igbon-prog { height:7px; border-radius:999px; overflow:hidden; background:rgba(0,0,0,0.42); border:1px solid var(--hair); box-shadow:inset 0 1px 2px rgba(0,0,0,.5); }
+.igbon-prog > div { height:100%; border-radius:999px; background:linear-gradient(90deg,#0e7a4a,#2ee08a); box-shadow:0 0 10px -2px rgba(46,224,138,0.6); transition:width 0.6s cubic-bezier(.22,1,.36,1); }
 .igbon-prog-pct { font-size:10px; color:var(--grn); font-weight:900; margin-top:6px; text-align:right; font-variant-numeric:tabular-nums; }
 
-/* Empty / Coming-Soon — premium emerald card, gold-accent icon */
-.igbon-empty { text-align:center; border:1px solid var(--line); border-radius:16px; padding:40px 20px;
-  background:radial-gradient(120% 100% at 50% 0%, rgba(240,201,74,0.08), transparent 60%), linear-gradient(180deg, rgba(18,63,41,0.9), rgba(8,30,19,0.92));
-  box-shadow:inset 0 1px 0 rgba(246,230,176,0.1), 0 14px 34px -18px rgba(0,0,0,0.8); }
-.igbon-empty-ic { display:inline-block; }
-.igbon-empty-t { font-size:15px; font-weight:800; color:#f3ffe9; margin-top:10px; }
-.igbon-empty-s { font-size:12px; color:var(--mut); margin-top:5px; }
-.igbon-empty-cta { min-height:40px; margin-top:14px; padding:10px 22px; border-radius:999px; border:none; cursor:pointer; font-size:12px; font-weight:800; color:#0a2410; font-family:inherit;
-  background:linear-gradient(180deg,#9ffcc4,#2ee08a 55%,#0e7a4a); box-shadow:inset 0 1px 0 rgba(255,255,255,0.5), 0 6px 14px -6px rgba(46,224,138,0.5); }
+/* Empty — premium gold-framed emerald cabinet, gold-glow icon */
+.igbon-empty { text-align:center; border:1px solid transparent; border-radius:20px; padding:48px 22px;
+  background:linear-gradient(165deg, rgba(19,60,40,.92), rgba(6,20,13,.96));
+  box-shadow:inset 0 0 0 1.3px rgba(240,201,74,.38), inset 0 1.5px 0 rgba(255,255,255,.12), inset 0 0 34px rgba(46,224,138,.06), 0 24px 48px -28px rgba(0,0,0,.9); }
+.igbon-empty-ic { display:grid; place-items:center; margin:0 auto 12px; width:62px; height:62px; border-radius:50%; color:var(--grn);
+  background:radial-gradient(120% 120% at 50% 20%, rgba(46,224,138,.16), rgba(6,20,13,.4)); border:1px solid var(--line); box-shadow:0 0 28px -8px rgba(46,224,138,.4); }
+.igbon-empty-ic.mut { color:var(--faint); background:radial-gradient(120% 120% at 50% 20%, rgba(255,255,255,.06), rgba(6,20,13,.4)); box-shadow:none; }
+.igbon-empty-t { font-size:16px; font-weight:800; color:var(--ink); margin-top:2px; }
+.igbon-empty-s { font-size:12.5px; color:var(--mut); margin-top:6px; line-height:1.5; }
+.igbon-empty-cta { min-height:42px; margin-top:16px; padding:11px 24px; border-radius:999px; border:none; cursor:pointer; font-size:12px; font-weight:800; color:#0a2410; font-family:inherit;
+  background:linear-gradient(180deg,#9ffcc4,#2ee08a 55%,#0e7a4a); box-shadow:inset 0 1px 0 rgba(255,255,255,0.5), 0 0 14px -4px rgba(46,224,138,.6), 0 6px 14px -6px rgba(0,0,0,.5); transition:transform .12s; }
 .igbon-empty-cta:active { transform:translateY(1px); }
 
-.igbon-skel { height:104px; border-radius:16px; border:1px solid var(--line);
-  background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.1), rgba(255,255,255,0.04)), linear-gradient(180deg, rgba(18,63,41,0.9), rgba(8,30,19,0.92));
-  background-size:200% 100%, 100% 100%; animation:igbon-sh 1.2s linear infinite; }
-@keyframes igbon-sh { 0% { background-position:200% 0, 0 0; } 100% { background-position:-200% 0, 0 0; } }
-@media (prefers-reduced-motion: reduce) { .igbon-skel { animation:none; } .igbon-prog > div { transition:none; } }
+.igbon-skel { height:104px; border-radius:18px; border:1px solid var(--hair);
+  background:linear-gradient(100deg, rgba(255,255,255,0.05) 30%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 70%), linear-gradient(165deg, rgba(19,60,40,.9), rgba(6,20,13,.95));
+  background-size:200% 100%, 100% 100%; animation:igbon-sh 1.4s ease-in-out infinite; }
+@keyframes igbon-sh { from { background-position:200% 0, 0 0; } to { background-position:-200% 0, 0 0; } }
+@keyframes igbon-sweep { 0%,72% { transform:translateX(-160%); } 88%,100% { transform:translateX(160%); } }
+@media (prefers-reduced-motion: reduce) {
+  .igbon-skel { animation:none; }
+  .igbon-bal::after, .igbon-card--gold::after { animation:none !important; transform:translateX(-160%) !important; }
+  .igbon-prog > div, .igbon-tab, .igbon-claim, .igbon-back, .igbon-empty-cta { transition:none !important; }
+  .igbon-tab:active, .igbon-claim:active, .igbon-back:active, .igbon-empty-cta:active { transform:none; }
+}
 `;
