@@ -44,6 +44,16 @@ function isCredit(t: Txn) {
   if (/withdraw|bet|wager|transfer_out|transfer/.test(k)) return false;
   return t.amount >= 0;
 }
+// Category jewel tone for the icon chip → rich multi-colour history.
+function txnTone(t: Txn): string {
+  const k = t.type.toLowerCase();
+  if (/win|payout/.test(k)) return "win";     // gold
+  if (/bonus/.test(k)) return "bonus";         // violet
+  if (/bet|wager/.test(k)) return "bet";       // amber
+  if (/deposit/.test(k)) return "dep";         // emerald
+  if (/withdraw/.test(k)) return "wd";         // rose
+  return isCredit(t) ? "dep" : "wd";
+}
 function matchFilter(f: FilterKey, t: Txn) {
   const k = t.type.toLowerCase();
   switch (f) {
@@ -180,7 +190,7 @@ export default function IgActivity() {
                 const credit = isCredit(t);
                 return (
                   <div key={t.id} className="iga-row" style={{ borderTop: i ? "1px solid var(--line)" : "none" }}>
-                    <span className={`iga-ic${credit ? " cr" : " db"}`}>{txnEmoji(t)}</span>
+                    <span className={`iga-ic${credit ? " cr" : " db"} iga-ic--${txnTone(t)}`}>{txnEmoji(t)}</span>
                     <div className="iga-body">
                       <div className="iga-label">{txnLabel(t)}</div>
                       <div className="iga-meta">
@@ -247,6 +257,10 @@ const CSS = `
   background:radial-gradient(120% 120% at 50% 15%, rgba(46,224,138,.14), rgba(6,24,15,.45)); box-shadow:0 4px 10px -5px rgba(0,0,0,.6); }
 .iga-ic.cr { background:radial-gradient(120% 120% at 50% 15%, rgba(46,224,138,0.26), rgba(6,24,15,.5)); box-shadow:0 0 12px -4px rgba(46,224,138,.5), 0 4px 10px -5px rgba(0,0,0,.6); }
 .iga-ic.db { background:radial-gradient(120% 120% at 50% 15%, rgba(255,107,125,0.22), rgba(6,24,15,.5)); box-shadow:0 0 12px -4px rgba(255,107,125,.4), 0 4px 10px -5px rgba(0,0,0,.6); }
+/* Category jewel tones (override cr/db for win/bet/bonus) */
+.iga-ic.iga-ic--win { background:radial-gradient(120% 120% at 50% 15%, rgba(240,201,74,0.3), rgba(34,23,6,.6)); border-color:rgba(240,201,74,0.5); box-shadow:0 0 13px -4px rgba(240,201,74,.6), 0 4px 10px -5px rgba(0,0,0,.6); }
+.iga-ic.iga-ic--bet { background:radial-gradient(120% 120% at 50% 15%, rgba(255,171,61,0.26), rgba(42,22,6,.55)); border-color:rgba(255,171,61,0.45); box-shadow:0 0 12px -4px rgba(255,171,61,.5), 0 4px 10px -5px rgba(0,0,0,.6); }
+.iga-ic.iga-ic--bonus { background:radial-gradient(120% 120% at 50% 15%, rgba(187,140,255,0.28), rgba(26,11,51,.55)); border-color:rgba(187,140,255,0.45); box-shadow:0 0 12px -4px rgba(187,140,255,.5), 0 4px 10px -5px rgba(0,0,0,.6); }
 .iga-body { flex:1; min-width:0; }
 .iga-label { font-size:13.5px; font-weight:700; color:var(--ink); text-transform:capitalize; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; letter-spacing:-.005em; }
 .iga-meta { font-size:11px; color:var(--mut); margin-top:2px; font-weight:600; }

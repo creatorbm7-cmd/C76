@@ -31,6 +31,18 @@ const EMOJI: Record<string, string> = {
 const emojiFor = (n: NotificationRow) =>
   (n.meta?.icon ? EMOJI[String(n.meta.icon).toLowerCase()] : undefined) || EMOJI[(n.type || "").toLowerCase()] || "🔔";
 
+// Per-type jewel tone for the icon chip → rich multi-colour inbox.
+const ICON_TONE: Record<string, string> = {
+  deposit: "emerald", success: "emerald",
+  withdrawal: "rose", withdraw: "rose",
+  vip: "gold", promo: "gold", leaderboard: "gold",
+  bonus: "violet", referral: "violet", wheel: "violet",
+  security: "sapphire", login: "sapphire", kyc: "sapphire",
+  event: "amber", error: "amber", warning: "amber", info: "sapphire",
+};
+const iconToneFor = (n: NotificationRow) =>
+  ICON_TONE[String(n.meta?.icon ?? "").toLowerCase()] || ICON_TONE[(n.type || "").toLowerCase()] || "gold";
+
 const STATUS_TONE: Record<string, "good" | "bad" | "warn" | "info"> = {
   success: "good", approved: "good", credited: "good", earned: "good", upgraded: "good", completed: "good", paid: "good",
   declined: "bad", rejected: "bad", failed: "bad", cancelled: "bad",
@@ -116,7 +128,7 @@ export default function IgNotifications() {
               const ref = n.meta?.reference ? String(n.meta.reference) : null;
               return (
                 <button key={n.id} className={`ign-card${n.is_read ? "" : " unread"}`} onClick={() => open(n)}>
-                  <span className="ign-ic" aria-hidden="true">{emojiFor(n)}</span>
+                  <span className={`ign-ic ign-ic--${iconToneFor(n)}`} aria-hidden="true">{emojiFor(n)}</span>
                   <div className="ign-body">
                     <div className="ign-head">
                       <span className="ign-t">{n.title}</span>
@@ -176,6 +188,13 @@ const CSS = `
 .ign-card.unread { box-shadow:inset 0 0 0 1.3px rgba(46,224,138,0.5), inset 0 1.5px 0 rgba(255,255,255,0.12), 0 0 18px -8px rgba(46,224,138,0.5), 0 20px 40px -28px rgba(0,0,0,0.9); background:radial-gradient(130% 120% at 100% 0%, rgba(46,224,138,0.14), transparent 60%), linear-gradient(165deg, rgba(20,73,47,0.95), rgba(7,24,15,0.96)); }
 .ign-ic { width:42px; height:42px; border-radius:13px; display:grid; place-items:center; font-size:19px; flex-shrink:0; color:var(--antique);
   background:radial-gradient(120% 120% at 50% 18%, #1a5738, #0b2418); border:1px solid var(--line); box-shadow:inset 0 1px 0 rgba(246,230,176,0.12); }
+/* Per-type jewel-tone icon chips */
+.ign-ic--emerald { background:radial-gradient(120% 120% at 50% 18%, rgba(58,224,140,0.3), #06241a); border-color:rgba(58,224,140,0.45); box-shadow:inset 0 1px 0 rgba(255,255,255,0.14), 0 0 14px -6px rgba(58,224,140,0.6); }
+.ign-ic--gold { background:radial-gradient(120% 120% at 50% 18%, rgba(240,201,74,0.3), #221706); border-color:rgba(240,201,74,0.5); box-shadow:inset 0 1px 0 rgba(255,255,255,0.16), 0 0 14px -6px rgba(240,201,74,0.6); }
+.ign-ic--rose { background:radial-gradient(120% 120% at 50% 18%, rgba(255,111,145,0.3), #2a0a14); border-color:rgba(255,111,145,0.45); box-shadow:inset 0 1px 0 rgba(255,255,255,0.14), 0 0 14px -6px rgba(255,111,145,0.6); }
+.ign-ic--sapphire { background:radial-gradient(120% 120% at 50% 18%, rgba(90,166,255,0.3), #0a1733); border-color:rgba(90,166,255,0.45); box-shadow:inset 0 1px 0 rgba(255,255,255,0.14), 0 0 14px -6px rgba(90,166,255,0.6); }
+.ign-ic--violet { background:radial-gradient(120% 120% at 50% 18%, rgba(187,140,255,0.3), #1a0b33); border-color:rgba(187,140,255,0.45); box-shadow:inset 0 1px 0 rgba(255,255,255,0.14), 0 0 14px -6px rgba(187,140,255,0.6); }
+.ign-ic--amber { background:radial-gradient(120% 120% at 50% 18%, rgba(255,171,61,0.3), #2a1606); border-color:rgba(255,171,61,0.45); box-shadow:inset 0 1px 0 rgba(255,255,255,0.14), 0 0 14px -6px rgba(255,171,61,0.6); }
 .ign-body { flex:1; min-width:0; }
 .ign-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
 .ign-card.unread .ign-head { padding-right:16px; }
