@@ -330,5 +330,37 @@ const CSS = `
 @keyframes igdemo-spin { from { transform:rotate(0); } to { transform:rotate(360deg); } }
 .igdemo-cta-disclaimer { margin:8px 0 0; text-align:center; font-size:10px; color:var(--mut); }
 
+/* ══ RICH POLISH v2 — gold-horizon felt, gold chrome, animated sheen ══
+   Brings the free-play Deposit to the same rich bar as Deposit / Withdraw /
+   Wallet. Presentation only; no hooks, routes, gating or logic touched. */
+.ig { background:
+    radial-gradient(120% 58% at 50% -10%, rgba(240,201,74,0.10) 0%, transparent 46%),
+    radial-gradient(120% 70% at 50% -8%, rgba(33,86,60,0.9) 0%, transparent 55%),
+    linear-gradient(180deg,#0d3d28 0%, #072517 46%, #04160d 100%) !important; background-attachment:fixed; }
+.ig-top { box-shadow:0 1px 0 rgba(240,201,74,0.22), 0 10px 24px -16px rgba(0,0,0,0.7); }
+.ig-ttl { background:linear-gradient(180deg,#fff3c8,#f0c94a 55%,#c68a2e); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; text-shadow:0 0 14px rgba(240,201,74,0.3); }
+/* Balance hero → full gold cabinet frame + animated sheen sweep */
+.igdemo-bal { border-color:transparent !important;
+  box-shadow:
+    inset 0 0 0 1.4px rgba(240,201,74,0.55),
+    inset 0 1.6px 0 rgba(255,255,255,0.3),
+    inset 0 0 26px rgba(46,224,138,0.14),
+    0 0 24px -8px rgba(240,201,74,0.5),
+    0 20px 44px -22px rgba(0,0,0,0.86) !important; }
+.igdemo-bal::after { animation:igdemoSweep 5.5s ease-in-out infinite; }
+@keyframes igdemoSweep { 0%,72% { transform:translateX(-120%); } 88%,100% { transform:translateX(120%); } }
+/* DEMO badge soft emerald glow */
+.igdemo-note-badge { box-shadow:inset 0 1px 0 rgba(255,255,255,0.5), 0 0 14px -4px rgba(46,224,138,0.7); }
+/* Selected amount tile — stronger emerald pop */
+.igdemo-tile[data-active="true"] { box-shadow:inset 0 1px 0 rgba(255,255,255,0.55), 0 0 18px -6px rgba(46,224,138,0.6), 0 8px 18px -8px rgba(0,0,0,0.6); }
+/* Active method chip → gold cabinet ring */
+.igdemo-method--active { box-shadow:inset 0 0 0 1.2px rgba(240,201,74,0.4), inset 0 1.4px 0 rgba(255,255,255,0.14), 0 0 18px -8px rgba(240,201,74,0.4); }
+/* Primary CTA → gold sheen crossing the emerald button */
+.igdemo-cta { position:relative; overflow:hidden; }
+.igdemo-cta::after { content:""; position:absolute; top:0; bottom:0; left:-45%; width:34%; transform:skewX(-18deg); z-index:1; pointer-events:none;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent); animation:igdemoCtaSheen 5.4s ease-in-out infinite; }
+.igdemo-cta > * { position:relative; z-index:2; }
+@keyframes igdemoCtaSheen { 0%,70% { left:-45%; } 100% { left:130%; } }
+
 @media (prefers-reduced-motion: reduce) { .ig *, .ig *::before, .ig *::after { animation:none !important; transition:none !important; } }
 `;
