@@ -28,12 +28,14 @@ export default function IgBank() {
   const [amount, setAmount] = useState<number>(100);
   const [busy, setBusy] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [loadErr, setLoadErr] = useState(false);
 
   const balance = c74?.balance ?? 0;
 
   const load = useCallback(async () => {
     const { data, error } = await (supabase.rpc as any)('c74_gullak_status');
-    if (!error && data) setG(data as Gullak);
+    if (!error && data) { setG(data as Gullak); setLoadErr(false); }
+    else if (error) setLoadErr(true);
   }, []);
   useEffect(() => { load(); }, [load]);
 
@@ -88,7 +90,14 @@ export default function IgBank() {
       </header>
 
       <main className="ig-main igbank-main">
-        {!g ? (
+        {!g && loadErr ? (
+          <div className="igbank-error">
+            <div className="igbank-err-em">⚠️</div>
+            <div className="igbank-err-t">Couldn’t load your gullak</div>
+            <div className="igbank-err-s">Check your connection and try again.</div>
+            <button type="button" className="igbank-retry" onClick={() => { setLoadErr(false); load(); }}>Retry</button>
+          </div>
+        ) : !g ? (
           <>
             <div className="igbank-sk igbank-sk-hero" />
             <div className="igbank-sk igbank-sk-panel" />
@@ -222,6 +231,18 @@ const CSS = `
 .igbank-break-btn:active { transform:translateY(1.5px); }
 
 .igbank-note { margin:11px 0 0; font-size:11px; font-weight:600; color:var(--faint); line-height:1.5; }
+
+/* Error / retry — matches the C74 family error card */
+.igbank-error { text-align:center; color:var(--mut); padding:48px 20px 40px; margin:6px 0; border-radius:20px;
+  background:linear-gradient(165deg, rgba(19,60,40,.92), rgba(6,20,13,.96)); border:1px solid transparent;
+  box-shadow:inset 0 0 0 1.3px rgba(240,201,74,.4), inset 0 1.5px 0 rgba(255,255,255,.13), 0 24px 48px -28px rgba(0,0,0,.9); }
+.igbank-err-em { font-size:38px; margin-bottom:10px; filter:drop-shadow(0 2px 8px rgba(240,201,74,0.4)); }
+.igbank-err-t { font-size:15px; font-weight:800; color:#f3ffe9; margin-bottom:4px; }
+.igbank-err-s { font-size:12.5px; }
+.igbank-retry { margin-top:16px; padding:11px 22px; border-radius:999px; border:none; cursor:pointer; font-weight:800; font-size:13px; color:#0a2410;
+  background:linear-gradient(180deg,#9ffcc4,#2ee08a 55%,#0e7a4a); box-shadow:inset 0 1px 0 rgba(255,255,255,0.5), 0 6px 14px -6px rgba(46,224,138,0.5); transition:transform .12s, filter .12s; }
+.igbank-retry:hover { filter:brightness(1.04); }
+.igbank-retry:active { transform:translateY(1px); }
 
 .igbank-sk { display:block; border-radius:20px; border:1px solid var(--hair);
   background:linear-gradient(100deg, rgba(255,255,255,0.05) 30%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 70%), linear-gradient(165deg, rgba(19,60,40,.9), rgba(6,20,13,.95));
