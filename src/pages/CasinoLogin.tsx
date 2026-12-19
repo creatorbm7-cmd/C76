@@ -188,7 +188,7 @@ export default function CasinoLogin() {
 
   // Google button — shared by both methods.
   const googleBtn = (
-    <button type="button" onClick={handleGoogle} disabled={loading} className="lg-google">
+    <button type="button" onClick={handleGoogle} disabled={loading} aria-busy={loading} className="lg-google">
       <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
         <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
         <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
@@ -270,11 +270,11 @@ export default function CasinoLogin() {
                     </div>
                   </div>
 
-                  {error && <div className="lg-alert err">⚠ {error}</div>}
-                  {msg && <div className="lg-alert ok">{msg}</div>}
+                  {error && <div className="lg-alert err" role="alert" aria-live="assertive">⚠ {error}</div>}
+                  {msg && <div className="lg-alert ok" role="status" aria-live="polite">{msg}</div>}
 
-                  <button type="submit" disabled={loading || !phoneValid} className="c7p-btn-gold lg-submit">
-                    {loading ? '…' : 'Send code'}
+                  <button type="submit" disabled={loading || !phoneValid} aria-busy={loading} className="c7p-btn-gold lg-submit">
+                    {loading ? <><span className="lg-spin" aria-hidden="true" /> Sending code…</> : 'Send code'}
                   </button>
                 </form>
               ) : (
@@ -293,11 +293,11 @@ export default function CasinoLogin() {
                     />
                   </div>
 
-                  {error && <div className="lg-alert err">⚠ {error}</div>}
-                  {msg && <div className="lg-alert ok">{msg}</div>}
+                  {error && <div className="lg-alert err" role="alert" aria-live="assertive">⚠ {error}</div>}
+                  {msg && <div className="lg-alert ok" role="status" aria-live="polite">{msg}</div>}
 
-                  <button type="submit" disabled={loading || otp.replace(/\D/g, '').length < 4} className="c7p-btn-gold lg-submit">
-                    {loading ? '…' : 'Verify & continue'}
+                  <button type="submit" disabled={loading || otp.replace(/\D/g, '').length < 4} aria-busy={loading} className="c7p-btn-gold lg-submit">
+                    {loading ? <><span className="lg-spin" aria-hidden="true" /> Verifying…</> : 'Verify & continue'}
                   </button>
 
                   <div className="lg-row-links">
@@ -381,11 +381,13 @@ export default function CasinoLogin() {
                   />
                 </div>
 
-                {error && <div className="lg-alert err">⚠ {error}</div>}
-                {msg && <div className="lg-alert ok">{msg}</div>}
+                {error && <div className="lg-alert err" role="alert" aria-live="assertive">⚠ {error}</div>}
+                {msg && <div className="lg-alert ok" role="status" aria-live="polite">{msg}</div>}
 
-                <button type="submit" disabled={emailDisabled} className="c7p-btn-gold lg-submit">
-                  {loading ? '…' : mode === 'signin' ? 'Sign In' : 'Create Account'}
+                <button type="submit" disabled={emailDisabled} aria-busy={loading} className="c7p-btn-gold lg-submit">
+                  {loading
+                    ? <><span className="lg-spin" aria-hidden="true" /> {mode === 'signin' ? 'Signing in…' : 'Creating account…'}</>
+                    : mode === 'signin' ? 'Sign In' : 'Create Account'}
                 </button>
 
                 <div className="lg-or"><span /><b>OR</b><span /></div>
@@ -495,7 +497,12 @@ const LG_CSS = `
 .lg-alert.err { color: #ff8fb0; background: rgba(255,77,109,0.1); border: 1px solid rgba(255,77,109,0.32); }
 .lg-alert.ok { color: #6bf5a3; background: rgba(46,224,138,0.1); border: 1px solid rgba(46,224,138,0.32); }
 
-.lg-submit { width: 100%; padding: 14px 16px; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; border-radius: 16px; }
+.lg-submit { width: 100%; padding: 14px 16px; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; border-radius: 16px; min-height: 48px; }
+
+/* In-button loading spinner (dark ring to sit on the gold CTA) */
+.lg-spin { display: inline-block; width: 15px; height: 15px; border-radius: 50%; box-sizing: border-box;
+  border: 2px solid rgba(58,38,0,0.35); border-top-color: #3a2600; animation: lg-spin .7s linear infinite; }
+@keyframes lg-spin { to { transform: rotate(360deg); } }
 
 .lg-row-links { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px; }
 .lg-link { background: none; border: none; color: #2ee08a; font-size: 12px; font-weight: 800; cursor: pointer; padding: 6px 2px; font-family: inherit; }
@@ -586,6 +593,7 @@ const LG_CSS = `
 @media (prefers-reduced-motion: reduce) {
   .lg-orb, .lg-spk, .lg-card-shine, .lg-card-wrap, .lg-check-dot,
   .lg-dust span, .lg-submit::after, .lg-h1 .c7p-gold-text, .lg-orb-c7 { animation: none !important; }
+  .lg-spin { animation-duration: 1.4s !important; }
   .lg-dust span { opacity: 0 !important; }
   .lg-h1 .c7p-gold-text, .lg-orb-c7 { background-position: 0% 50% !important; }
 }
