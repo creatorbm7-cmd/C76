@@ -7,8 +7,10 @@
 // page. The VIP strip is a compact summary of the player's real tier + progression
 // (published ladder × real lifetime wagered) that links to the canonical /ig/vip —
 // no per-user figures are fabricated. Presentation only; no wallet/RPC/ledger change.
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Settings, Grid3x3, Bookmark, ChevronDown, ChevronRight } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 import { usd as fmtUsd, num as fmtNum } from "@/lib/format";
 import { useProfileStats } from "@/hooks/useProfileStats";
 import { useC74 } from "@/hooks/useC74";
@@ -56,6 +58,24 @@ export default function IgProfile() {
   const pulse = useC7Pulse();
   const handle = "c7_winner";
 
+  // Session awareness — drives the Sign in / Sign up CTA vs Log out.
+  // `undefined` = still checking, `null` = signed out, string = signed-in identity.
+  const [authId, setAuthId] = useState<string | null | undefined>(undefined);
+  useEffect(() => {
+    let alive = true;
+    supabase.auth.getSession().then(({ data }) => {
+      if (!alive) return;
+      const s = data.session;
+      setAuthId(s ? (s.user?.email ?? s.user?.phone ?? "Signed in") : null);
+    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, s) => {
+      setAuthId(s ? (s.user?.email ?? s.user?.phone ?? "Signed in") : null);
+    });
+    return () => { alive = false; subscription.unsubscribe(); };
+  }, []);
+  const signedIn = typeof authId === "string";
+  const signOut = async () => { try { await supabase.auth.signOut(); } catch { /* ignore */ } nav("/login"); };
+
   // Compact VIP tier + progress — real lifetime wagered on the published ladder.
   const wagered = Number((stats as any)?.total_wagered ?? 0);
   const byWager = V_THRESH.reduce((a, t, i) => (wagered >= t ? i : a), 0);
@@ -89,7 +109,7 @@ export default function IgProfile() {
             </span>
             <div className="igp-idtx">
               <div className="igp-name">{pulse.rank.name} <span className="igp-badge"><C7Icon name="crown" size={11} /> VIP</span></div>
-              <div className="igp-bioline">C7 Winners member · Play · Win · Repeat</div>
+              <div className="igp-bioline">{signedIn ? authId : "C7 Winners member · Play · Win · Repeat"}</div>
             </div>
           </section>
 
@@ -112,12 +132,23 @@ export default function IgProfile() {
             <ChevronRight size={17} className="igp-vip-arr" />
           </button>
 
-          {/* Actions — gold primary hierarchy */}
-          <section className="igp-btns">
-            <button className="igp-btn" onClick={() => nav("/ig/settings")}>Edit profile</button>
-            <button className="igp-btn" onClick={() => nav("/ig/invite")}>Share</button>
-            <button className="igp-btn igp-btn--solid" onClick={() => nav("/ig/deposit")}>Deposit</button>
-          </section>
+          {/* Actions — signed-out users get a sign in / sign up CTA; signed-in
+              users get the gold primary hierarchy. */}
+          {authId === null ? (
+            <section className="igp-auth">
+              <div className="igp-auth-tx">Sign in to save your progress & sync across devices</div>
+              <div className="igp-auth-btns">
+                <button className="igp-btn" onClick={() => nav("/login?mode=signup&next=/ig/profile")}>Create account</button>
+                <button className="igp-btn igp-btn--solid" onClick={() => nav("/login?next=/ig/profile")}>Sign in</button>
+              </div>
+            </section>
+          ) : (
+            <section className="igp-btns">
+              <button className="igp-btn" onClick={() => nav("/ig/settings")}>Edit profile</button>
+              <button className="igp-btn" onClick={() => nav("/ig/invite")}>Share</button>
+              <button className="igp-btn igp-btn--solid" onClick={() => nav("/ig/deposit")}>Deposit</button>
+            </section>
+          )}
         </div>
 
         {/* Highlights */}
@@ -146,6 +177,10 @@ export default function IgProfile() {
           ))}
         </section>
 
+        {signedIn && (
+          <button className="igp-logout" onClick={signOut}>Log out</button>
+        )}
+
         <IgSocialNotice variant="line" />
       </main>
 
@@ -173,6 +208,16 @@ const CSS = `
 .ig-ic:hover { background:rgba(255,255,255,.05); } .ig-ic:active { transform:scale(.9); }
 .ig-main { max-width:560px; margin:0 auto; }
 .igp-main { padding:12px 12px 0; }
+
+/* Sign in / sign up CTA (signed-out) + log out (signed-in) */
+.igp-auth { display:flex; flex-direction:column; gap:10px; padding:2px 2px 0; }
+.igp-auth-tx { font-size:12.5px; line-height:1.45; color:var(--mut); text-align:center; }
+.igp-auth-btns { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.igp-logout { display:block; margin:16px auto 4px; padding:9px 20px; border-radius:12px; cursor:pointer;
+  background:none; border:1px solid var(--line); color:var(--mut); font-size:12px; font-weight:800; letter-spacing:.02em;
+  transition:background .18s, color .18s, border-color .18s; }
+.igp-logout:hover { background:rgba(255,107,125,.08); color:var(--loss); border-color:rgba(255,107,125,.32); }
+.igp-logout:active { transform:scale(.96); }
 
 /* Profile cabinet — deep gold-framed emerald, controlled lighting */
 .igp-card { position:relative; margin:0 0 14px; padding:16px 15px 15px; border-radius:22px; display:flex; flex-direction:column; gap:14px; overflow:hidden;
