@@ -9,6 +9,7 @@ import { wagmiConfig } from "./lib/web3/appkit";
 import "./index.css";
 import "./styles/ig-premium.css";
 import "./styles/ig-cartoon.css";
+import "./styles/ig-power-icons.css";
 
 // Force dark background immediately - no flash
 document.documentElement.style.background = "#04060a";

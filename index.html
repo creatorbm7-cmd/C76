@@ -95,6 +95,23 @@
 
   <body>
     <div id="root"></div>
+    <!-- Global SVG paint servers for the "power" icon treatment (styles/ig-power-icons.css).
+         Kept in index.html so they exist before React mounts; CSS references them by id. -->
+    <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none">
+      <defs>
+        <linearGradient id="igIconGold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff6d5" />
+          <stop offset=".42" stop-color="#f4d163" />
+          <stop offset=".72" stop-color="#e3af3e" />
+          <stop offset="1" stop-color="#b9781f" />
+        </linearGradient>
+        <linearGradient id="igIconEmerald" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8affc9" />
+          <stop offset=".5" stop-color="#36d98a" />
+          <stop offset="1" stop-color="#0f9b5a" />
+        </linearGradient>
+      </defs>
+    </svg>
     <script type="module" src="/src/main.tsx"></script>
     <script>
       // Boot watchdog — recovers a blank screen when the JS bundle itself fails to
