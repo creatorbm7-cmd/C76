@@ -205,15 +205,45 @@ const P: Record<string, JSX.Element> = {
     <path d="M19 18.6v.6a3 3 0 0 1-3 3h-2.3" fill="none" stroke={OUTV} strokeWidth="1.5" strokeLinecap="round" />
     <circle cx="12.6" cy="22.2" r="1.3" fill="url(#c7i-cyan)" stroke={OUTV} strokeWidth="0.8" />
   </>),
-  // classic bank building (Bank / savings)
+  // ── Story-rail set (graphic-designer rebuild) ──────────────────────────
+  // Bank / savings — refined vault building: emerald body, gold trim + step.
   bank: (<>
-    <path d="M12 2.8 3 7.4h18z" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth={sw} strokeLinejoin="round" />
-    <circle cx="12" cy="5.4" r="1" fill="#d4fff0" />
-    <rect x="4" y="7.6" width="16" height="1.8" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth="0.8" />
-    <rect x="5.4" y="9.8" width="2.4" height="7" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth="0.9" />
-    <rect x="10.8" y="9.8" width="2.4" height="7" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth="0.9" />
-    <rect x="16.2" y="9.8" width="2.4" height="7" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth="0.9" />
-    <rect x="3.5" y="17.2" width="17" height="2.6" rx="0.8" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth={sw} />
+    <path d="M12 2.6 2.4 7.6H21.6z" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth={sw} strokeLinejoin="round" />
+    <circle cx="12" cy="5.5" r="1.15" fill="url(#c7i-gold)" stroke={OUT} strokeWidth="0.6" />
+    <rect x="3.2" y="7.4" width="17.6" height="2" rx="0.6" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth="0.8" />
+    <rect x="4.6" y="9.3" width="3.4" height="0.9" fill="url(#c7i-gold)" />
+    <rect x="10.3" y="9.3" width="3.4" height="0.9" fill="url(#c7i-gold)" />
+    <rect x="16" y="9.3" width="3.4" height="0.9" fill="url(#c7i-gold)" />
+    <rect x="5" y="10.2" width="2.6" height="6.4" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth="0.9" />
+    <rect x="10.7" y="10.2" width="2.6" height="6.4" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth="0.9" />
+    <rect x="16.4" y="10.2" width="2.6" height="6.4" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth="0.9" />
+    <rect x="3.5" y="16.8" width="17" height="2.4" rx="0.7" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth={sw} />
+    <rect x="2.6" y="19" width="18.8" height="1.7" rx="0.8" fill="url(#c7i-golddk)" stroke={OUT} strokeWidth="0.7" />
+  </>),
+  // C74 Reels — a glossy play/video tile (amber, matches its ring).
+  reel: (<>
+    <rect x="3.3" y="3.3" width="17.4" height="17.4" rx="5.2" fill="url(#c7i-amber)" stroke={OUTA} strokeWidth={sw} />
+    <rect x="3.3" y="3.3" width="17.4" height="8" rx="5.2" fill="#fff" opacity="0.16" />
+    <path d="M10 8.2 16.3 12 10 15.8z" fill="#fff" stroke={OUTA} strokeWidth="0.9" strokeLinejoin="round" />
+    <circle cx="7" cy="6.6" r="0.9" fill="#fff" opacity="0.85" />
+  </>),
+  // Slots — a slot-machine cabinet with 777 + pull lever (violet).
+  slot: (<>
+    <rect x="6.6" y="3.4" width="10.8" height="2.6" rx="1.3" fill="url(#c7i-gold)" stroke={OUT} strokeWidth="0.9" />
+    <rect x="4" y="5.8" width="16" height="13.2" rx="2.4" fill="url(#c7i-violet)" stroke={OUTV} strokeWidth={sw} />
+    <rect x="5.7" y="7.8" width="12.6" height="5.6" rx="1.2" fill="#fff" stroke={OUTV} strokeWidth="0.8" />
+    <text x="12" y="12.35" textAnchor="middle" fontFamily="Arial Black, Arial" fontSize="5.2" fontWeight="900" fill="#b31446">777</text>
+    <circle cx="9" cy="16.4" r="1.3" fill="url(#c7i-gold)" stroke={OUT} strokeWidth="0.7" />
+    <circle cx="15" cy="16.4" r="1.3" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth="0.7" />
+    <path d="M20 8.6v3.8" stroke={OUT} strokeWidth="1.6" strokeLinecap="round" />
+    <circle cx="20" cy="7.6" r="1.5" fill="#ff5a6a" stroke={OUT} strokeWidth="0.8" />
+  </>),
+  // Missions — a planted quest flag (ruby, matches its ring).
+  flag: (<>
+    <rect x="5.4" y="2.8" width="2.1" height="18.4" rx="1" fill="url(#c7i-gold)" stroke={OUT} strokeWidth="0.9" />
+    <path d="M7.5 3.4H18l-2.4 3.4L18 10.2H7.5z" fill="url(#c7i-ruby)" stroke={OUTR} strokeWidth={sw} strokeLinejoin="round" />
+    <path d="M8.6 4.5H15.6" stroke={GLOSS} strokeWidth="0.9" strokeLinecap="round" />
+    <ellipse cx="6.45" cy="20.8" rx="3" ry="1" fill="url(#c7i-golddk)" opacity="0.45" />
   </>),
 };
 

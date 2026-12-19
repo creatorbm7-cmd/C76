@@ -25,9 +25,9 @@ const HOME_RIBBON: Record<V2Badge, IgRibbonKind> = { HOT: "hot", NEW: "new", JAC
 
 // Stories rail — real routes. `ring` gives the gold story-ring.
 const STORIES: { key: string; label: string; ic: C7IconName; to: string; ring?: boolean; badge?: string }[] = [
-  { key: "reels", label: "C74 Reels", ic: "coin", to: "/ig/reels", ring: true },
-  { key: "slots", label: "Slots", ic: "coins", to: "/ig/explore", ring: true },
-  { key: "missions", label: "Missions", ic: "target", to: "/ig/missions", ring: true },
+  { key: "reels", label: "C74 Reels", ic: "reel", to: "/ig/reels", ring: true },
+  { key: "slots", label: "Slots", ic: "slot", to: "/ig/explore", ring: true },
+  { key: "missions", label: "Missions", ic: "flag", to: "/ig/missions", ring: true },
   { key: "bank", label: "Bank", ic: "bank", to: "/ig/bank", ring: true },
   { key: "gems", label: "Gems", ic: "gem", to: "/ig/explore", ring: true },
   { key: "vip", label: "VIP", ic: "crown", to: "/ig/vip", ring: true },
