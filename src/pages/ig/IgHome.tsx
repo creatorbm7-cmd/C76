@@ -523,4 +523,24 @@ const CSS = `
 /* De-gold the "You" avatar ring + glow → emerald */
 .ig-story-me { border-color:rgba(58,224,140,0.7) !important; box-shadow:0 0 15px -5px rgba(58,224,140,0.5) !important; }
 .ig-story-add { background:radial-gradient(120% 120% at 50% 20%, #9ff6c6, #2ee08a 55%, #0e7a4a) !important; }
+
+/* ══ DE-GOLD v5 — Play balance / Add coins / Bonus → emerald (home only) ══
+   Scoped so the global C74 token sheen elsewhere stays gold. */
+@keyframes ig-sheen-emer { 0% { background-position:220% 0; } 100% { background-position:-220% 0; } }
+.ig .ig-dash-bal-v.ig-sheen, .ig .ig-bonus-v.ig-sheen {
+  background-image:linear-gradient(100deg,#0e7a4a 0%,#2ee08a 28%,#d8fff0 44%,#2ee08a 60%,#0e7a4a 100%) !important;
+  background-size:220% 100% !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  -webkit-text-fill-color:transparent !important; color:transparent !important;
+  animation:ig-sheen-emer 6.5s linear infinite !important;
+  text-shadow:0 0 16px rgba(46,224,138,0.30) !important; }
+.ig .ig-dash-bal-add {
+  background:radial-gradient(120% 120% at 50% 20%, #c4ffe2, #2ee08a 55%, #0e7a4a) !important;
+  color:#042314 !important; }
+.ig .ig-bonus-v { background-image:linear-gradient(100deg,#0e7a4a 0%,#2ee08a 28%,#d8fff0 44%,#2ee08a 60%,#0e7a4a 100%) !important; }
+.ig .ig-bonus-cta {
+  background:radial-gradient(120% 120% at 50% 20%, #c4ffe2, #2ee08a 55%, #0e7a4a) !important;
+  color:#042314 !important; }
+@media (prefers-reduced-motion:reduce){
+  .ig .ig-dash-bal-v.ig-sheen, .ig .ig-bonus-v.ig-sheen { animation:none !important; } }
 `;

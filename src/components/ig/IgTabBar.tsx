@@ -70,11 +70,11 @@ body .ig { padding-bottom:calc(112px + env(safe-area-inset-bottom, 0px)); }
   padding:8px 8px 7px; border-radius:22px;
   background:linear-gradient(180deg, rgba(18,86,56,0.97), rgba(7,34,22,0.98));
   -webkit-backdrop-filter:blur(14px) saturate(1.2); backdrop-filter:blur(14px) saturate(1.2);
-  box-shadow:0 0 20px -2px rgba(240,201,74,0.5), 0 0 48px -12px rgba(46,224,138,0.55),
+  box-shadow:0 0 20px -2px rgba(46,224,138,0.55), 0 0 48px -12px rgba(46,224,138,0.5),
     0 16px 36px -12px rgba(0,0,0,0.86); }
-/* bright gold rounded border (mask trick — only the ~1.6px edge is gold) */
+/* bright emerald rounded border (mask trick — only the ~1.6px edge is coloured) */
 .ig-nav-frame::before { content:""; position:absolute; inset:0; border-radius:22px; padding:1.6px; pointer-events:none;
-  background:linear-gradient(180deg,#fff3c8,#f0c94a 45%,#c68a2e);
+  background:linear-gradient(180deg,#c4ffe2,#2ee08a 45%,#0e7a4a);
   -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite:xor; mask-composite:exclude; }
 /* faint top sheen inside the glass */
@@ -88,8 +88,8 @@ body .ig { padding-bottom:calc(112px + env(safe-area-inset-bottom, 0px)); }
 /* SELECTED tab: a bright emerald-glass highlight box with a gold edge + green glow
    (matches the reference — the whole active cell lights up, not just a marker). */
 .ig-nav-i.on { background:radial-gradient(120% 100% at 50% 0%, rgba(74,255,180,0.42), rgba(18,120,74,0.34) 66%, rgba(10,70,44,0.20));
-  box-shadow:inset 0 0 0 1.4px rgba(240,201,74,0.72), inset 0 1px 0 rgba(255,255,255,0.30),
-    0 0 16px -2px rgba(46,224,138,0.7), 0 0 26px -8px rgba(240,201,74,0.5); }
+  box-shadow:inset 0 0 0 1.4px rgba(46,224,138,0.75), inset 0 1px 0 rgba(255,255,255,0.30),
+    0 0 16px -2px rgba(46,224,138,0.7), 0 0 26px -8px rgba(58,224,140,0.55); }
 .ig-nav-badge { display:grid; place-items:center; width:50px; height:50px; }
 /* full-shape 3D object icons (chest/slot/wheel/coins/crown/badge) — shown whole,
    never clipped to a circle; soft drop-shadow lifts them off the glass. */
@@ -100,19 +100,19 @@ body .ig { padding-bottom:calc(112px + env(safe-area-inset-bottom, 0px)); }
 /* Rich glamorous label: deep-gold engraved gradient with a bright top sheen, dark
    emboss below + a faint gold halo (drop-shadow, since the fill is clipped text). */
 .ig-nav-l { font-size:11px; font-weight:800; letter-spacing:0.4px; line-height:1;
-  background:linear-gradient(180deg,#fff8dc 0%,#ffe9a3 34%,#f0c94a 62%,#c68a2e 100%);
+  background:linear-gradient(180deg,#eafff4 0%,#bff5d8 34%,#3ae08c 62%,#0e7a4a 100%);
   -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
-  opacity:0.9; filter:drop-shadow(0 1px 0 rgba(0,0,0,0.55)) drop-shadow(0 0 5px rgba(240,201,74,0.3)); }
+  opacity:0.92; filter:drop-shadow(0 1px 0 rgba(0,0,0,0.55)) drop-shadow(0 0 5px rgba(46,224,138,0.3)); }
 
-/* SELECTED: icon lifts + full brightness + gold halo; label full gold; top marker. */
+/* SELECTED: icon lifts + full brightness + emerald halo; label full emerald; top marker. */
 .ig-nav-i.on .ig-nav-badge img { opacity:1; transform:translateY(-3px) scale(1.16);
   filter:saturate(1.12) brightness(1.05)
-    drop-shadow(0 0 10px rgba(240,201,74,0.75)) drop-shadow(0 0 16px rgba(46,224,138,0.45))
+    drop-shadow(0 0 10px rgba(46,224,138,0.75)) drop-shadow(0 0 16px rgba(46,224,138,0.45))
     drop-shadow(0 4px 6px rgba(0,0,0,0.55)); }
 .ig-nav-i.on .ig-nav-l { opacity:1;
-  filter:drop-shadow(0 1px 0 rgba(0,0,0,0.6)) drop-shadow(0 0 8px rgba(240,201,74,0.7)) drop-shadow(0 0 14px rgba(46,224,138,0.4)); }
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,0.6)) drop-shadow(0 0 8px rgba(46,224,138,0.7)) drop-shadow(0 0 14px rgba(46,224,138,0.4)); }
 .ig-nav-i.on::before { content:""; position:absolute; top:-1px; width:26px; height:3px; border-radius:0 0 5px 5px;
-  background:linear-gradient(90deg,#37e29a,#f5cf55); box-shadow:0 0 12px 1px rgba(240,201,74,0.85); }
+  background:linear-gradient(90deg,#37e29a,#5ff0b0); box-shadow:0 0 12px 1px rgba(46,224,138,0.85); }
 
 @media (prefers-reduced-motion:reduce){ .ig-nav-i, .ig-nav-badge img { transition:none; } }
 `;

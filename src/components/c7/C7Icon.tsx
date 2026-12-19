@@ -46,17 +46,17 @@ const GLOSS = "rgba(255,255,255,0.55)";
 // Each glyph is authored on a 24×24 grid. Gold body + emerald accent + outline + gloss.
 const P: Record<string, JSX.Element> = {
   coin: (<>
-    <circle cx="12" cy="12" r="9.2" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} />
-    <circle cx="12" cy="12" r="6.6" fill="none" stroke="#e0a51c" strokeWidth="1.1" />
-    <text x="12" y="15" textAnchor="middle" fontFamily="Arial Black, Arial" fontSize="7.4" fontWeight="900" fill="#8a560a">C74</text>
+    <circle cx="12" cy="12" r="9.2" fill="url(#c7i-sapph)" stroke={OUTB} strokeWidth={sw} />
+    <circle cx="12" cy="12" r="6.6" fill="none" stroke="#2f7fe0" strokeWidth="1.1" />
+    <text x="12" y="15" textAnchor="middle" fontFamily="Arial Black, Arial" fontSize="7.4" fontWeight="900" fill="#0a2f66">C74</text>
     <path d="M6 8Q12 5 18 8Q14 10.5 12 10.5Q9 10.5 6 8Z" fill={GLOSS} />
   </>),
   coins: (<>
-    <ellipse cx="9" cy="15.5" rx="7" ry="4" fill="url(#c7i-golddk)" stroke={OUT} strokeWidth={sw} />
-    <ellipse cx="9" cy="13" rx="7" ry="4" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} />
-    <ellipse cx="9" cy="13" rx="4" ry="2.1" fill="none" stroke="#e0a51c" strokeWidth="0.9" />
-    <circle cx="17" cy="10" r="5.4" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} />
-    <text x="17" y="12.2" textAnchor="middle" fontFamily="Arial Black" fontSize="4.4" fontWeight="900" fill="#8a560a">C74</text>
+    <ellipse cx="9" cy="15.5" rx="7" ry="4" fill="url(#c7i-sapph)" stroke={OUTB} strokeWidth={sw} opacity="0.85" />
+    <ellipse cx="9" cy="13" rx="7" ry="4" fill="url(#c7i-sapph)" stroke={OUTB} strokeWidth={sw} />
+    <ellipse cx="9" cy="13" rx="4" ry="2.1" fill="none" stroke="#2f7fe0" strokeWidth="0.9" />
+    <circle cx="17" cy="10" r="5.4" fill="url(#c7i-sapph)" stroke={OUTB} strokeWidth={sw} />
+    <text x="17" y="12.2" textAnchor="middle" fontFamily="Arial Black" fontSize="4.4" fontWeight="900" fill="#0a2f66">C74</text>
   </>),
   gem: (<>
     <path d="M5 9.5 8 5h8l3 4.5-7 9.5z" fill="url(#c7i-cyan)" stroke={OUTC} strokeWidth={sw} strokeLinejoin="round" />
@@ -64,8 +64,8 @@ const P: Record<string, JSX.Element> = {
     <path d="M5 9.5h14" stroke={OUTC} strokeWidth="1" /><path d="M12 9.5v9.5" stroke={OUTC} strokeWidth="0.9" />
   </>),
   crown: (<>
-    <path d="M3.5 18 5 7l4 5 3-6.5 3 6.5 4-5 1.5 11z" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
-    <rect x="4.5" y="17" width="15" height="3.4" rx="1.2" fill="url(#c7i-golddk)" stroke={OUT} strokeWidth={sw} />
+    <path d="M3.5 18 5 7l4 5 3-6.5 3 6.5 4-5 1.5 11z" fill="url(#c7i-violet)" stroke={OUTV} strokeWidth={sw} strokeLinejoin="round" />
+    <rect x="4.5" y="17" width="15" height="3.4" rx="1.2" fill="url(#c7i-violet)" stroke={OUTV} strokeWidth={sw} />
     <circle cx="5" cy="6.5" r="1.5" fill="#46c8ff" /><circle cx="12" cy="4.6" r="1.7" fill="#ff5a6a" /><circle cx="19" cy="6.5" r="1.5" fill="#46e08a" />
   </>),
   trophy: (<>
@@ -207,13 +207,13 @@ const P: Record<string, JSX.Element> = {
   </>),
   // classic bank building (Bank / savings)
   bank: (<>
-    <path d="M12 2.8 3 7.4h18z" fill="url(#c7i-gold)" stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
-    <circle cx="12" cy="5.4" r="1" fill="url(#c7i-emer)" />
-    <rect x="4" y="7.6" width="16" height="1.8" fill="url(#c7i-golddk)" stroke={OUT} strokeWidth="0.8" />
-    <rect x="5.4" y="9.8" width="2.4" height="7" fill="url(#c7i-gold)" stroke={OUT} strokeWidth="0.9" />
-    <rect x="10.8" y="9.8" width="2.4" height="7" fill="url(#c7i-gold)" stroke={OUT} strokeWidth="0.9" />
-    <rect x="16.2" y="9.8" width="2.4" height="7" fill="url(#c7i-gold)" stroke={OUT} strokeWidth="0.9" />
-    <rect x="3.5" y="17.2" width="17" height="2.6" rx="0.8" fill="url(#c7i-golddk)" stroke={OUT} strokeWidth={sw} />
+    <path d="M12 2.8 3 7.4h18z" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth={sw} strokeLinejoin="round" />
+    <circle cx="12" cy="5.4" r="1" fill="#d4fff0" />
+    <rect x="4" y="7.6" width="16" height="1.8" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth="0.8" />
+    <rect x="5.4" y="9.8" width="2.4" height="7" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth="0.9" />
+    <rect x="10.8" y="9.8" width="2.4" height="7" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth="0.9" />
+    <rect x="16.2" y="9.8" width="2.4" height="7" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth="0.9" />
+    <rect x="3.5" y="17.2" width="17" height="2.6" rx="0.8" fill="url(#c7i-emer)" stroke={OUTE} strokeWidth={sw} />
   </>),
 };
 

@@ -394,8 +394,15 @@
    TITLES INCLUDED — the story-rail and bottom-nav labels get the same
    living gold shimmer as the brand logo, so every title glints too.
    Shared .ig layer, reduced-motion safe. */
-.ig .ig-story-l, .ig .ig-nav-l {
+.ig .ig-story-l {
   background-image: linear-gradient(100deg, #c68a2e 0%, #f0c94a 38%, #fff6d5 50%, #f0c94a 62%, #c68a2e 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  animation: ig-titleshimmer 7s linear infinite;
+}
+/* Bottom-nav labels — emerald living shimmer (de-golded). */
+.ig .ig-nav-l {
+  background-image: linear-gradient(100deg, #0e7a4a 0%, #2ee08a 38%, #d8fff0 50%, #2ee08a 62%, #0e7a4a 100%);
   background-size: 220% 100%;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
   animation: ig-titleshimmer 7s linear infinite;
