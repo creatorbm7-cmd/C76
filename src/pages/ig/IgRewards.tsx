@@ -103,7 +103,8 @@ const CSS = `
 .ig-ttl { font-size:18px; font-weight:800; letter-spacing:.01em; background:linear-gradient(180deg,var(--gold-lite),var(--gold) 55%,var(--gold-deep)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 .ig-main { max-width:560px; margin:0 auto; }
 .igrw-main { padding:18px 14px; display:flex; flex-direction:column; gap:15px; }
-.ige-hero img { filter:saturate(1.12) contrast(1.06) brightness(1.03) drop-shadow(0 6px 14px rgba(0,0,0,0.5)) drop-shadow(0 0 18px rgba(240,201,74,0.45)); }
+.ige-hero { text-align:center; margin:-2px 0 1px; }
+.ige-hero img { max-width:112px; height:auto; filter:saturate(1.12) contrast(1.06) brightness(1.03) drop-shadow(0 6px 14px rgba(0,0,0,0.5)) drop-shadow(0 0 18px rgba(240,201,74,0.45)); }
 
 /* Daily Rewards / C74 hero — luxury gold cabinet with bevel + controlled shine */
 .igrw-hero { position:relative; overflow:hidden; display:flex; align-items:center; gap:13px; width:100%; text-align:left; padding:16px; border-radius:18px; cursor:pointer; font-family:inherit;
