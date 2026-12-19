@@ -127,13 +127,17 @@ export default function IgLeaderboard() {
   // Podium spot — one of the top 3 (real entry). place = 1|2|3 → gold/silver/bronze.
   const PodiumSpot = (e: Entry, place: number) => (
     <div className={`iglb-pod iglb-pod--${place}${e.rank === myRankVal ? " me" : ""}`}>
+      {place === 1 && <span className="iglb-pod-king" aria-hidden="true">👑</span>}
       <span className="iglb-pod-badge">{place === 1 ? <Crown size={16} /> : <Medal size={15} />}</span>
-      <div className="iglb-pod-av" style={e.avatarUrl ? { backgroundImage: `url(${e.avatarUrl})` } : undefined}>
-        {!e.avatarUrl && e.name.charAt(0).toUpperCase()}
+      <div className="iglb-pod-avwrap">
+        {place === 1 && <span className="iglb-pod-ring" aria-hidden="true" />}
+        <div className="iglb-pod-av" style={e.avatarUrl ? { backgroundImage: `url(${e.avatarUrl})` } : undefined}>
+          {!e.avatarUrl && e.name.charAt(0).toUpperCase()}
+        </div>
       </div>
       <div className="iglb-pod-name">{e.name}</div>
       <div className="iglb-pod-val">${e.wagered.toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
-      <div className="iglb-pod-base"><span>{place}</span></div>
+      <div className="iglb-pod-base"><span>{place}</span><i className="iglb-pod-shine" aria-hidden="true" /></div>
     </div>
   );
 
@@ -197,6 +201,7 @@ export default function IgLeaderboard() {
             {top3.length > 0 && (
               <section className="iglb-podium">
                 <span className="iglb-podium-glow" aria-hidden="true" />
+                <span className="iglb-podium-sparkle" aria-hidden="true" />
                 {top3[1] && PodiumSpot(top3[1], 2)}
                 {top3[0] && PodiumSpot(top3[0], 1)}
                 {top3[2] && PodiumSpot(top3[2], 3)}
@@ -236,13 +241,16 @@ export default function IgLeaderboard() {
                     const isMe = e.rank === myRankVal;
                     return (
                       <div key={`${e.rank}-${e.name}`} className={`iglb-row${isMe ? ' me' : ''}`} style={{ borderTop: i ? '1px solid var(--hair)' : 'none' }}>
-                        <span className="iglb-rank">{e.rank}</span>
+                        <span className={`iglb-rank${e.rank <= 10 ? " top" : ""}`}>{e.rank}</span>
                         <div className="iglb-av" style={e.avatarUrl ? { backgroundImage: `url(${e.avatarUrl})` } : undefined}>
                           {!e.avatarUrl && e.name.charAt(0).toUpperCase()}
                         </div>
                         <div className="iglb-id">
                           <div className="iglb-name">{e.name}{isMe && <span className="iglb-you">You</span>}</div>
-                          <div className="iglb-sub">{e.bets.toLocaleString()} bets · {(e.winRate * 100).toFixed(0)}% win</div>
+                          <div className="iglb-sub">
+                            <span>{e.bets.toLocaleString()} bets</span>
+                            <span className={`iglb-win${e.winRate >= 0.5 ? " hi" : e.winRate >= 0.3 ? " mid" : ""}`}>{(e.winRate * 100).toFixed(0)}% win</span>
+                          </div>
                         </div>
                         <span className="iglb-amt">${e.wagered.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
                       </div>
@@ -324,6 +332,42 @@ const CSS = `
 .iglb-pod--3 .iglb-pod-base { height:42px; background:linear-gradient(180deg,#ffd9a8,#cd7f32 52%,#7a4a1e); color:#2a1808; }
 .iglb-pod.me .iglb-pod-av { outline:2px solid var(--grn); outline-offset:2px; }
 
+/* ── Champion glamour ── */
+.iglb-pod-king { font-size:19px; line-height:1; margin-bottom:-2px; filter:drop-shadow(0 2px 3px rgba(0,0,0,.5)) drop-shadow(0 0 8px rgba(240,201,74,.55)); animation:iglb-king 3.4s ease-in-out infinite; }
+@keyframes iglb-king { 0%,100% { transform:translateY(0) rotate(-4deg); } 50% { transform:translateY(-3px) rotate(4deg); } }
+.iglb-pod-avwrap { position:relative; display:grid; place-items:center; }
+.iglb-pod-ring { position:absolute; inset:-6px; border-radius:50%; pointer-events:none;
+  background:conic-gradient(from 0deg, transparent, rgba(240,201,74,.85), transparent 30%, transparent 55%, rgba(255,244,207,.7), transparent 85%);
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); mask:radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  animation:iglb-spin2 4.5s linear infinite; }
+@keyframes iglb-spin2 { to { transform:rotate(360deg); } }
+.iglb-pod-base { position:relative; overflow:hidden; }
+.iglb-pod-base > span { position:relative; z-index:1; }
+.iglb-pod-shine { position:absolute; top:0; bottom:0; left:-60%; width:45%; z-index:2; pointer-events:none; transform:skewX(-18deg);
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); animation:iglb-sweep 4.5s ease-in-out infinite; }
+.iglb-pod--1 .iglb-pod-shine { animation-delay:0s; } .iglb-pod--2 .iglb-pod-shine { animation-delay:1.2s; } .iglb-pod--3 .iglb-pod-shine { animation-delay:2.1s; }
+@keyframes iglb-sweep { 0% { left:-60%; } 55%,100% { left:130%; } }
+.iglb-podium-sparkle { position:absolute; inset:0; pointer-events:none; z-index:0; opacity:.9;
+  background-image:
+    radial-gradient(1.6px 1.6px at 16% 30%, rgba(255,244,207,.9), transparent),
+    radial-gradient(1.4px 1.4px at 82% 22%, rgba(120,224,255,.85), transparent),
+    radial-gradient(1.5px 1.5px at 68% 44%, rgba(255,170,220,.8), transparent),
+    radial-gradient(1.3px 1.3px at 32% 52%, rgba(166,224,90,.8), transparent),
+    radial-gradient(1.5px 1.5px at 92% 60%, rgba(240,201,74,.9), transparent),
+    radial-gradient(1.3px 1.3px at 8% 66%, rgba(187,140,255,.8), transparent);
+  animation:iglb-twinkle 3.6s ease-in-out infinite; }
+@keyframes iglb-twinkle { 0%,100% { opacity:.35; } 50% { opacity:.95; } }
+
+/* Colored win-rate chip */
+.iglb-sub { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.iglb-win { padding:1px 7px; border-radius:999px; font-size:10px; font-weight:800; letter-spacing:.2px;
+  color:var(--faint); background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); }
+.iglb-win.mid { color:#ffd98a; background:rgba(240,201,74,.12); border-color:rgba(240,201,74,.3); }
+.iglb-win.hi { color:#061a0f; background:linear-gradient(180deg,#9ffcc4,#2ee08a 60%,#0e7a4a); border-color:transparent; box-shadow:0 0 10px -3px rgba(46,224,138,.6); }
+
+/* Jewel rank pill for top-10 */
+.iglb-rank.top { color:#3a2708; background:linear-gradient(180deg,#fff4cf,#f0c94a 55%,#c68a2e); box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 0 10px -4px rgba(240,201,74,.6); }
+
 /* Treasure Pool — slim premium strip */
 .iglb-pool { position:relative; display:flex; align-items:center; gap:12px; padding:14px 16px; margin-bottom:12px; overflow:hidden; border:1px solid transparent; border-radius:18px;
   background:radial-gradient(130% 120% at 100% 0%, rgba(240,201,74,0.16), transparent 58%), radial-gradient(120% 120% at 0% 0%, rgba(46,224,138,0.13), transparent 55%), linear-gradient(160deg, rgba(19,60,40,.94), rgba(6,20,13,.96));
@@ -378,7 +422,8 @@ const CSS = `
 .iglb-sk-av { width:38px; height:38px; border-radius:50%; flex-shrink:0; }
 @keyframes iglb-sh { from { background-position:200% 0; } to { background-position:-200% 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .iglb-sk, .iglb-live.on i, .iglb-podium-glow, .iglb-pool-v, .iglb-spin { animation:none !important; }
+  .iglb-sk, .iglb-live.on i, .iglb-podium-glow, .iglb-pool-v, .iglb-spin,
+  .iglb-pod-king, .iglb-pod-ring, .iglb-pod-shine, .iglb-podium-sparkle { animation:none !important; }
   .iglb-tab, .iglb-back { transition:none !important; }
 }
 `;
