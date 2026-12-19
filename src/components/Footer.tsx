@@ -1,4 +1,4 @@
-import { Twitter, Send, MessageCircle } from "lucide-react";
+import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
@@ -16,7 +16,7 @@ const Footer = () => {
                 C<span className="text-dtx-mint-bright">7</span> Casinos
               </span>
             </div>
-            <p className="text-sm text-muted-foreground">Season Casinos — premium provably fair crypto gaming.</p>
+            <p className="text-sm text-muted-foreground">Season Casinos — a social free-play gaming experience. Play for fun with virtual coins; no real-money wagering and no cash-out.</p>
           </div>
 
           <div>
@@ -31,20 +31,17 @@ const Footer = () => {
             <h4 className="font-display font-semibold mb-4">Social Links</h4>
             <div className="flex space-x-4">
               <Button size="icon" variant="ghost" asChild>
-                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"><Twitter className="h-5 w-5" /></a>
-              </Button>
-              <Button size="icon" variant="ghost" asChild>
-                <a href="https://t.me/Creator744" target="_blank" rel="noopener noreferrer"><Send className="h-5 w-5" /></a>
-              </Button>
-              <Button size="icon" variant="ghost" asChild>
-                <a href="https://discord.com" target="_blank" rel="noopener noreferrer"><MessageCircle className="h-5 w-5" /></a>
+                <a href="https://t.me/Creator744" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><Send className="h-5 w-5" /></a>
               </Button>
             </div>
           </div>
         </div>
 
+        <p className="pt-2 pb-6 text-center text-xs text-muted-foreground">
+          Social free-play entertainment · 18+ · Virtual coins have no monetary value and cannot be withdrawn or exchanged for cash.
+        </p>
         <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
-          <p>© 2025 C7 Winners (Season Casinos). All rights reserved.</p>
+          <p>© 2026 C7 Winners (Season Casinos). All rights reserved.</p>
           <div className="flex space-x-4 mt-4 md:mt-0">
             <Link to="/privacy" className="hover:text-foreground transition-colors">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-foreground transition-colors">Terms of Service</Link>
