@@ -58,6 +58,18 @@ export default function IgExplore() {
       )}
 
       <main className="ig-main">
+        {tab === "all" && !q.trim() && !loading && games.length > 0 && (
+          <section className="igl-hero" aria-label="Free-play games lobby">
+            <span className="igl-hero-badge">🎮 FREE-PLAY LOBBY</span>
+            <h2 className="igl-hero-title">Play for fun — no real money</h2>
+            <p className="igl-hero-sub">Spin, flip and play with virtual coins. Social free-play only — no deposits, no cash-out.</p>
+            <div className="igl-hero-stats">
+              <span className="igl-stat"><em>{games.length}</em>Games</span>
+              <span className="igl-stat"><em>{cats.length}</em>Categories</span>
+              {originals.length > 0 && <span className="igl-stat igl-stat-live"><em>{originals.length}</em>Play now</span>}
+            </div>
+          </section>
+        )}
         {showOriginals && (
           <section className="igo-wrap" aria-label="C74 Originals — play free now">
             <div className="igo-head">
@@ -218,5 +230,24 @@ const CSS = `
   background:linear-gradient(180deg, rgba(255,246,213,0.18) 0%, transparent 24%); }
 .igo-thumb img { filter:saturate(1.12) contrast(1.06); }
 .igo-play { z-index:4; }
+/* ══ Free-play lobby hero strip (presentation only; real catalog counts) ══ */
+.igl-hero { position:relative; overflow:hidden; margin:12px 12px 4px; padding:14px 16px 15px; border-radius:16px;
+  background:linear-gradient(180deg, rgba(18,73,47,0.92), rgba(8,30,19,0.95));
+  box-shadow:inset 0 0 0 1.4px rgba(240,201,74,0.5), inset 0 1px 0 rgba(255,255,255,0.18), 0 0 20px -8px rgba(240,201,74,0.4), 0 16px 34px -18px rgba(0,0,0,0.85); }
+.igl-hero::before { content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(90% 60% at 100% 0%, rgba(240,201,74,0.16), transparent 58%), radial-gradient(70% 55% at 0% 110%, rgba(46,224,138,0.16), transparent 60%); }
+.igl-hero > * { position:relative; z-index:1; }
+.igl-hero-badge { display:inline-block; font-size:9.5px; font-weight:900; letter-spacing:0.6px; color:#0a2410; padding:3px 9px; border-radius:999px;
+  background:linear-gradient(180deg,#fff3c8,#f0c94a 58%,#c68a2e); box-shadow:inset 0 1px 0 rgba(255,255,255,0.5); }
+.igl-hero-title { margin:9px 0 3px; font-size:17px; font-weight:900; line-height:1.15; letter-spacing:0.2px;
+  background:linear-gradient(180deg,#fff8dc,#ffe9a3 42%,#f0c94a 72%,#c68a2e); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,0.4)); }
+.igl-hero-sub { margin:0; font-size:12px; color:var(--mut); line-height:1.4; }
+.igl-hero-stats { display:flex; gap:8px; margin-top:11px; flex-wrap:wrap; }
+.igl-stat { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:800; color:#eafff4; padding:6px 11px; border-radius:999px;
+  background:linear-gradient(180deg, rgba(24,96,63,0.6), rgba(6,24,15,0.8)); box-shadow:inset 0 0 0 1.1px rgba(240,201,74,0.34), inset 0 1px 0 rgba(255,255,255,0.14); }
+.igl-stat em { font-style:normal; font-size:13px; font-weight:900;
+  background:linear-gradient(180deg,#fff8dc,#f5cf55 60%,#c68a2e); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
+.igl-stat-live em { background:linear-gradient(180deg,#9ffcc4,#2ee08a 55%,#0e7a4a); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 @media (prefers-reduced-motion:reduce){ .ige-cell img, .ige-cell:hover img { transform:none; transition:none; } }
 `;
