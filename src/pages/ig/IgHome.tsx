@@ -115,23 +115,25 @@ export default function IgHome() {
         {/* ── Stories rail ──────────────────────────────────────── */}
         <section className="ig-stories" aria-label="Shortcuts">
           <Link to="/ig/profile" className="ig-story">
-            <span className="ig-story-av ig-story-me">
-              <img src="/icons/v3/hdr/avatar.png" alt="" onError={(e) => { (e.currentTarget.style.display = "none"); }} />
+            <span className="ig-story-av ig-story-badge3">
+              <img src="/icons/v4/stories/you.png" alt="" onError={(e) => { (e.currentTarget.style.display = "none"); }} />
               <span className="ig-story-add"><Plus size={12} strokeWidth={3} /></span>
             </span>
             <span className="ig-story-l">You</span>
           </Link>
           {STORIES.map((s) => (
             <Link key={s.key} to={s.to} className="ig-story">
-              {s.badge ? (
-                <span className="ig-story-av ig-story-badge">
-                  <img src={s.badge} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }} />
-                </span>
-              ) : (
-                <span className={`ig-story-av${s.ring ? " ring" : ""}`}>
-                  <span className="ig-story-in"><C7Icon name={s.ic} size={26} /></span>
-                </span>
-              )}
+              <span className="ig-story-av ig-story-badge3">
+                <img src={`/icons/v4/stories/${s.key}.png`} alt="" loading="lazy"
+                  onError={(e) => {
+                    const t = e.currentTarget;
+                    t.style.display = "none";
+                    const fb = t.nextElementSibling as HTMLElement | null;
+                    if (fb) fb.style.display = "grid";
+                  }} />
+                {/* graceful fallback to the vector glyph if the PNG is missing */}
+                <span className="ig-story-in ig-story-fb"><C7Icon name={s.ic} size={26} /></span>
+              </span>
               <span className="ig-story-l">{s.label}</span>
             </Link>
           ))}
@@ -325,6 +327,11 @@ const CSS = `
 .ig-story-badge img { width:100%; height:100%; object-fit:cover; transform:scale(1.05); display:block; }
 .ig-story-badge::after { content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none;
   box-shadow:inset 0 0 0 2px rgba(240,201,74,0.55), inset 0 0 6px 1px rgba(0,0,0,0.4); }
+/* V4 pre-rendered 3D badge art (full-bleed, own ring + glow) */
+.ig-story-badge3 { padding:0; background:none; overflow:visible; }
+.ig-story-badge3 > img { width:100%; height:100%; object-fit:contain; display:block;
+  transform:scale(1.14); filter:drop-shadow(0 3px 5px rgba(0,0,0,0.5)); animation:ig-glow 4.6s ease-in-out infinite; }
+.ig-story-fb { display:none; }
 .ig-story-me { border:1.5px solid var(--hair); overflow:visible; background:#0b2418; }
 .ig-story-me img { width:100%; height:100%; border-radius:50%; object-fit:cover; }
 .ig-story-add { position:absolute; right:-2px; bottom:-2px; width:20px; height:20px; border-radius:50%; color:#0a2410;
