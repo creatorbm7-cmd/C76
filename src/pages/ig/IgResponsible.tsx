@@ -220,4 +220,9 @@ const CSS = `
 .igresp-spin { animation:igresp-spin 1s linear infinite; }
 @keyframes igresp-spin { to { transform:rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .igresp-spin, .igresp-hero::after { animation:none; } .igresp-save:active, .igresp-break:active { transform:none; } }
+
+/* ── cross-page consistency: back affordance (presentation only) ── */
+.igresp-back { transition:background .18s, transform .12s; }
+.igresp-back:hover { background:rgba(255,255,255,.05); } .igresp-back:active { transform:scale(.9); }
+@media (prefers-reduced-motion: reduce) { .igresp-back { transition:none; } }
 `;

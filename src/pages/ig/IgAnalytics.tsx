@@ -175,8 +175,15 @@ const CSS = `
   background:linear-gradient(165deg, rgba(19,60,40,0.92), rgba(6,20,13,0.96)); border:1px solid transparent;
   box-shadow:inset 0 0 0 1.3px rgba(240,201,74,0.36), inset 0 1.5px 0 rgba(255,255,255,0.11), inset 0 0 22px rgba(46,224,138,0.07), 0 20px 40px -28px rgba(0,0,0,0.9); animation:igan-rise .5s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes igan-rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
-.igan-tile-ic { display:inline-flex; }
-.igan-tile-v { font-size:22px; font-weight:900; letter-spacing:-0.5px; margin-top:4px; font-variant-numeric:tabular-nums; }
+.igan-tile-ic { width:32px; height:32px; border-radius:10px; display:grid; place-items:center; margin-bottom:3px;
+  background:radial-gradient(120% 120% at 50% 15%, rgba(46,224,138,0.14), rgba(6,24,15,0.5)); border:1px solid var(--line); box-shadow:inset 0 1px 0 rgba(246,230,176,0.12); }
+/* faint corner glow + gold chips on the two gold-toned tiles → premium variety */
+.igan-tile::after { content:""; position:absolute; top:-34%; right:-22%; width:76%; height:76%; border-radius:50%; pointer-events:none; opacity:.55;
+  background:radial-gradient(circle, rgba(46,224,138,0.2), transparent 70%); }
+.igan-tile:nth-child(2) .igan-tile-ic, .igan-tile:nth-child(4) .igan-tile-ic {
+  background:radial-gradient(120% 120% at 50% 15%, rgba(240,201,74,0.18), rgba(6,24,15,0.5)); border-color:rgba(240,201,74,0.42); box-shadow:inset 0 1px 0 rgba(255,246,213,0.18), 0 0 12px -5px rgba(240,201,74,0.6); }
+.igan-tile:nth-child(2)::after, .igan-tile:nth-child(4)::after { background:radial-gradient(circle, rgba(240,201,74,0.2), transparent 70%); }
+.igan-tile-v { position:relative; z-index:1; font-size:22px; font-weight:900; letter-spacing:-0.5px; margin-top:4px; font-variant-numeric:tabular-nums; }
 .igan-tile-k { font-size:10px; color:var(--mut); font-weight:700; text-transform:uppercase; letter-spacing:0.5px; margin-top:1px; }
 
 .igan-card { padding:6px 16px; border-radius:20px; background:linear-gradient(165deg, rgba(19,60,40,0.92), rgba(6,20,13,0.96)); border:1px solid transparent;

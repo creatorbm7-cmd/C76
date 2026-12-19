@@ -196,8 +196,16 @@ const CSS = `
 @keyframes igwGold { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
 @keyframes igwShim { from { background-position:200% 0; } to { background-position:-200% 0; } }
 
+/* ══ RICH POLISH v3 — balance sweep (presentation only; no hooks / ledger / amounts
+   touched). Adds the same controlled diagonal sheen the Withdraw / Bank heroes carry
+   so the balance cabinet reads as one family. Sits beneath the z-index:1 numbers. */
+.igw-bal::after { content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(105deg, transparent 42%, rgba(255,244,207,0.12) 50%, transparent 58%);
+  transform:translateX(-150%); animation:igwSweep 6.5s ease-in-out infinite; }
+@keyframes igwSweep { 0%,72% { transform:translateX(-150%); } 88%,100% { transform:translateX(150%); } }
+
 @media (prefers-reduced-motion:reduce){
-  .igw-bal-art, .igw-bal-v, .igw-spin, .igw-sk { animation:none !important; transform:none !important; background-position:0% 50% !important; }
+  .igw-bal-art, .igw-bal-v, .igw-spin, .igw-sk, .igw-bal::after { animation:none !important; transform:none !important; background-position:0% 50% !important; }
   .igw-act, .igw-c74, .igw-row, .igw-ic { transition:none !important; }
 }
 `;

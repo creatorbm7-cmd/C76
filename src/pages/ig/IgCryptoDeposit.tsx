@@ -627,5 +627,19 @@ const CSS = `
 }
 @keyframes igcry-fade-in { from { opacity:0; transform:translate(-50%,8px); } to { opacity:1; transform:translate(-50%,0); } }
 
+/* ══ RICH POLISH v3 — cabinet cohesion (presentation only; no RPC / derive-wallet /
+   site_config gates / realtime / QR value / copy / safety text touched). Lifts the
+   network picker, the info / automatic-deposit / history cards and the error state to
+   the gold-framed emerald cabinet used across the money screens. The QR stays on its
+   white plate for scannability; the selected network keeps its emerald highlight. */
+.igcry-card, .igcry-network, .igcry-history-row { border-color:transparent !important;
+  background:radial-gradient(120% 100% at 0% 0%, rgba(58,240,160,.1), transparent 56%), linear-gradient(165deg, rgba(20,64,42,.94), rgba(7,22,14,.96)) !important;
+  box-shadow:inset 0 0 0 1.25px rgba(240,201,74,.4), inset 0 1.5px 0 rgba(255,255,255,.12), inset 0 0 28px rgba(46,224,138,.07), 0 20px 44px -26px rgba(0,0,0,.9) !important; }
+.igcry-network[data-active="true"] { background:linear-gradient(180deg, rgba(46,224,138,0.16), rgba(8,30,19,0.94)) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.14), 0 0 0 1.6px var(--grn), 0 12px 28px -14px rgba(46,224,138,0.6) !important; }
+.igcry-qr-card { background:radial-gradient(120% 120% at 50% 0%, rgba(46,224,138,0.16), transparent 55%), linear-gradient(180deg, rgba(20,66,44,.94), rgba(7,22,14,.96)) !important;
+  box-shadow:inset 0 0 0 1.3px rgba(240,201,74,.45), inset 0 1.6px 0 rgba(255,255,255,.14), inset 0 0 30px rgba(46,224,138,.08), 0 22px 46px -26px rgba(0,0,0,.9) !important; }
+.igcry-sec-t { background:linear-gradient(180deg,#fff4cf,#f0c94a 55%,#c68a2e); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+
 @media (prefers-reduced-motion: reduce) { .ig *, .ig *::before, .ig *::after { animation:none !important; transition:none !important; } }
 `;

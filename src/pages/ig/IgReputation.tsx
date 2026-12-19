@@ -190,8 +190,9 @@ const CSS = `
 .igrep-next { position:relative; z-index:1; margin-top:9px; font-size:12px; font-weight:800; color:var(--grn); }
 
 .igrep-sect { display:flex; flex-direction:column; gap:9px; }
-.igrep-sec { display:flex; align-items:center; gap:7px; margin:0 4px; font-size:11px; letter-spacing:0.8px; font-weight:800; text-transform:uppercase; color:#f3ffe9; }
-.igrep-sec span { font-size:13px; }
+.igrep-sec { display:flex; align-items:center; gap:9px; margin:0 4px; font-size:11px; letter-spacing:0.8px; font-weight:800; text-transform:uppercase; color:#f3ffe9; }
+.igrep-sec span { display:grid; place-items:center; width:26px; height:26px; border-radius:8px; font-size:13px; line-height:1; color:#ffe9a8;
+  background:radial-gradient(120% 120% at 50% 18%, #1a5738, #0b2418); border:1px solid var(--line); box-shadow:0 0 12px -4px rgba(240,201,74,0.4); }
 
 .igrep-tiers { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
 .igrep-t { display:flex; flex-direction:column; align-items:center; gap:3px; padding:11px 4px; border-radius:13px; opacity:0.48; background:linear-gradient(180deg, rgba(18,63,41,0.9), rgba(8,30,19,0.92)); border:1px solid var(--hair); box-shadow:inset 0 1px 0 rgba(246,230,176,0.08); }

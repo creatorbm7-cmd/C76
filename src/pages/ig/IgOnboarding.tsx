@@ -82,4 +82,23 @@ const CSS = `
 .igob-enter:active { transform:translateY(1px); }
 .igob-note { margin-top:16px; display:flex; align-items:center; justify-content:center; gap:6px; font-size:11.5px; color:var(--mut); }
 @media (prefers-reduced-motion:reduce){ .igob-card{ transition:none; } }
+
+/* ── premium polish: gold-framed emerald cabinet step cards, jewel icon
+   variety + hero sheen (presentation only; no markup/logic touched) ── */
+.igob-in { position:relative; z-index:2; }
+.igob-hero::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(105deg, transparent 42%, rgba(255,244,207,0.1) 50%, transparent 58%);
+  transform:translateX(-150%); animation:igob-sweep 7.5s ease-in-out infinite; }
+@keyframes igob-sweep { 0%,72% { transform:translateX(-150%); } 90%,100% { transform:translateX(160%); } }
+.igob-card { border-color:transparent;
+  background:linear-gradient(165deg, rgba(20,64,42,0.95), rgba(6,20,13,0.96));
+  box-shadow:inset 0 0 0 1.3px rgba(240,201,74,0.34), inset 0 1.5px 0 rgba(255,255,255,0.12), inset 0 0 26px rgba(46,224,138,0.06), 0 18px 40px -26px rgba(0,0,0,0.9); }
+.igob-card:hover { border-color:transparent; box-shadow:inset 0 0 0 1.3px rgba(240,201,74,0.5), inset 0 1.5px 0 rgba(255,255,255,0.16), 0 20px 44px -22px rgba(0,0,0,0.95); }
+.igob-ic { border-color:transparent; box-shadow:inset 0 1px 0 rgba(255,255,255,0.14); }
+/* jewel-tone step icons (sapphire · violet · amber) — gold reserved for the CTA */
+.igob-card:nth-child(1) .igob-ic { color:#7cc0ff; background:radial-gradient(120% 120% at 50% 15%, rgba(74,160,255,0.22), rgba(8,20,14,0.7)); box-shadow:inset 0 1px 0 rgba(255,255,255,0.14), 0 0 16px -6px rgba(74,160,255,0.6); }
+.igob-card:nth-child(2) .igob-ic { color:#c6a6ff; background:radial-gradient(120% 120% at 50% 15%, rgba(154,108,255,0.22), rgba(8,20,14,0.7)); box-shadow:inset 0 1px 0 rgba(255,255,255,0.14), 0 0 16px -6px rgba(154,108,255,0.6); }
+.igob-card:nth-child(3) .igob-ic { color:#ffc27a; background:radial-gradient(120% 120% at 50% 15%, rgba(255,158,61,0.22), rgba(8,20,14,0.7)); box-shadow:inset 0 1px 0 rgba(255,255,255,0.14), 0 0 16px -6px rgba(255,158,61,0.6); }
+.igob-enter { box-shadow:0 14px 32px -10px rgba(240,201,74,0.5), inset 0 1.5px 0 rgba(255,255,255,0.6), inset 0 -3px 7px rgba(120,74,20,0.22); }
+@media (prefers-reduced-motion:reduce){ .igob-hero::before { animation:none; } }
 `;

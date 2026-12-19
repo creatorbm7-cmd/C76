@@ -560,4 +560,20 @@ const CSS = `
   background:rgba(255,107,125,0.1); border:1px solid rgba(255,107,125,0.45); color:var(--loss); font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; }
 .igset-logout:active { transform:translateY(1px); }
 @media (prefers-reduced-motion: reduce) { .spin, .igset-hero::after { animation:none; } .igset-short:active, .igset-row:active, .igset-save:active, .igset-tg-btn:active, .igset-logout:active { transform:none; } }
+
+/* ── premium polish: jewel-tone shortcut/nav icons + back affordance + hover
+   lift (presentation only; no markup/logic/mutations touched) ── */
+.igset-back { transition:background .18s, transform .12s; }
+.igset-back:hover { background:rgba(255,255,255,.05); } .igset-back:active { transform:scale(.9); }
+/* shortcuts → emerald · amber · gold(VIP) · violet; gold stays for VIP only */
+.igset-short:nth-child(1) .igset-short-ic { color:#3ae08c; background:radial-gradient(120% 120% at 50% 18%, rgba(46,224,138,0.2), #0b2418); box-shadow:inset 0 1px 0 rgba(246,230,176,0.12), 0 0 14px -6px rgba(46,224,138,0.55); }
+.igset-short:nth-child(2) .igset-short-ic { color:#ffb15a; background:radial-gradient(120% 120% at 50% 18%, rgba(255,158,61,0.2), #0b2418); box-shadow:inset 0 1px 0 rgba(246,230,176,0.12), 0 0 14px -6px rgba(255,158,61,0.55); }
+.igset-short:nth-child(3) .igset-short-ic { color:#ffe08a; background:radial-gradient(120% 120% at 50% 18%, rgba(240,201,74,0.22), #0b2418); box-shadow:inset 0 1px 0 rgba(246,230,176,0.12), 0 0 14px -6px rgba(240,201,74,0.6); }
+.igset-short:nth-child(4) .igset-short-ic { color:#c6a6ff; background:radial-gradient(120% 120% at 50% 18%, rgba(154,108,255,0.2), #0b2418); box-shadow:inset 0 1px 0 rgba(246,230,176,0.12), 0 0 14px -6px rgba(154,108,255,0.55); }
+/* account & safety rows → KYC sapphire, responsible rose */
+.igset-rows .igset-row:nth-child(1) .igset-row-ic { color:#7cc0ff; background:radial-gradient(120% 120% at 50% 18%, rgba(74,160,255,0.2), #0b2418); box-shadow:inset 0 1px 0 rgba(246,230,176,0.12), 0 0 14px -6px rgba(74,160,255,0.5); }
+.igset-rows .igset-row:nth-child(2) .igset-row-ic { color:#ff8fa6; background:radial-gradient(120% 120% at 50% 18%, rgba(255,90,126,0.2), #0b2418); box-shadow:inset 0 1px 0 rgba(246,230,176,0.12), 0 0 14px -6px rgba(255,90,126,0.5); }
+.igset-short, .igset-row { transition:transform .12s ease, box-shadow .16s ease; }
+.igset-short:hover, .igset-row:hover { box-shadow:inset 0 0 0 1.3px rgba(240,201,74,0.44), inset 0 1.5px 0 rgba(255,255,255,0.14), 0 22px 42px -26px rgba(0,0,0,0.95); }
+@media (prefers-reduced-motion: reduce) { .igset-back, .igset-short, .igset-row { transition:none; } }
 `;

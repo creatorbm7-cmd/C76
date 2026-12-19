@@ -154,4 +154,26 @@ const CSS = `
   .igrw-hero, .igrw-row, .igrw-back { transition:none !important; }
   .igrw-hero:active, .igrw-row:active, .igrw-back:active { transform:none; }
 }
+
+/* ══ RICH POLISH — Reward Center medallions get jewel-tone variety so the rail reads
+   as a premium set rather than one repeated chip (gold kept for the brand coins).
+   Presentation only; emoji, labels, badges, routes and logic untouched. ══ */
+/* C74 Reels → gold (brand coin) */
+.igrw .igrw-row:nth-child(1) .igrw-ic { background:radial-gradient(120% 120% at 50% 14%, #7a5a1e, #0a2416 78%); border-color:rgba(240,201,74,.5); box-shadow:inset 0 1px 0 rgba(246,230,176,0.3), 0 0 13px -3px rgba(240,201,74,0.6), 0 5px 12px -5px rgba(0,0,0,0.6); }
+/* Promotions → ruby */
+.igrw .igrw-row:nth-child(2) .igrw-ic { background:radial-gradient(120% 120% at 50% 14%, #8a2440, #0a2416 78%); border-color:rgba(255,90,126,.44); box-shadow:inset 0 1px 0 rgba(246,230,176,0.26), 0 0 13px -3px rgba(255,90,126,0.55), 0 5px 12px -5px rgba(0,0,0,0.6); }
+/* Missions → amber */
+.igrw .igrw-row:nth-child(3) .igrw-ic { background:radial-gradient(120% 120% at 50% 14%, #8a5a1e, #0a2416 78%); border-color:rgba(255,158,61,.46); box-shadow:inset 0 1px 0 rgba(246,230,176,0.26), 0 0 13px -3px rgba(255,158,61,0.55), 0 5px 12px -5px rgba(0,0,0,0.6); }
+/* Contribution → sapphire */
+.igrw .igrw-row:nth-child(4) .igrw-ic { background:radial-gradient(120% 120% at 50% 14%, #1f4a80, #0a2416 78%); border-color:rgba(74,160,255,.44); box-shadow:inset 0 1px 0 rgba(246,230,176,0.26), 0 0 13px -3px rgba(74,160,255,0.55), 0 5px 12px -5px rgba(0,0,0,0.6); }
+/* Bank → emerald */
+.igrw .igrw-row:nth-child(5) .igrw-ic { background:radial-gradient(120% 120% at 50% 14%, #2a7d52, #0a2416 78%); border-color:rgba(46,224,138,.5); box-shadow:inset 0 1px 0 rgba(246,230,176,0.28), 0 0 13px -3px rgba(46,224,138,0.6), 0 5px 12px -5px rgba(0,0,0,0.6); }
+/* VIP → violet (royal) */
+.igrw .igrw-row:nth-child(6) .igrw-ic { background:radial-gradient(120% 120% at 50% 14%, #4a2d80, #0a2416 78%); border-color:rgba(154,108,255,.46); box-shadow:inset 0 1px 0 rgba(246,230,176,0.26), 0 0 13px -3px rgba(154,108,255,0.55), 0 5px 12px -5px rgba(0,0,0,0.6); }
+/* Events → cyan */
+.igrw .igrw-row:nth-child(7) .igrw-ic { background:radial-gradient(120% 120% at 50% 14%, #0a6f66, #0a2416 78%); border-color:rgba(48,224,207,.44); box-shadow:inset 0 1px 0 rgba(246,230,176,0.26), 0 0 13px -3px rgba(48,224,207,0.55), 0 5px 12px -5px rgba(0,0,0,0.6); }
+/* Refer & Earn → rose */
+.igrw .igrw-row:nth-child(8) .igrw-ic { background:radial-gradient(120% 120% at 50% 14%, #8a3a56, #0a2416 78%); border-color:rgba(255,122,158,.44); box-shadow:inset 0 1px 0 rgba(246,230,176,0.26), 0 0 13px -3px rgba(255,122,158,0.55), 0 5px 12px -5px rgba(0,0,0,0.6); }
+/* Leaderboard → gold (trophy) */
+.igrw .igrw-row:nth-child(9) .igrw-ic { background:radial-gradient(120% 120% at 50% 14%, #7a5a1e, #0a2416 78%); border-color:rgba(240,201,74,.5); box-shadow:inset 0 1px 0 rgba(246,230,176,0.3), 0 0 13px -3px rgba(240,201,74,0.6), 0 5px 12px -5px rgba(0,0,0,0.6); }
 `;

@@ -173,4 +173,18 @@ const CSS = `
 
 .igsup-foot { text-align:center; font-size:10.5px; color:var(--mut); margin-top:24px; font-weight:600; letter-spacing:0.3px; }
 @media (prefers-reduced-motion: reduce) { .igsup-hero::after { animation:none; } .igsup-ch:active, .igsup-row:active, .igsup-hero-cta:active { transform:none; } .igsup-faq-chev { transition:none; } }
+
+/* ── premium polish: jewel-tone channel/row icons + back affordance + hover
+   lift (presentation only; no markup/logic/links touched) ── */
+.igsup-back { transition:background .18s, transform .12s; }
+.igsup-back:hover { background:rgba(255,255,255,.05); } .igsup-back:active { transform:scale(.9); }
+/* contact channels → emerald · sapphire · amber (gold reserved for premium) */
+.igsup-ch:nth-child(1) .igsup-ch-ic { background:radial-gradient(120% 120% at 50% 18%, rgba(46,224,138,0.2), #0b2418); box-shadow:inset 0 1px 0 rgba(246,230,176,0.12), 0 0 14px -6px rgba(46,224,138,0.6); }
+.igsup-ch:nth-child(2) .igsup-ch-ic { color:#5aa6ff; background:radial-gradient(120% 120% at 50% 18%, rgba(74,160,255,0.2), #0b2418); box-shadow:inset 0 1px 0 rgba(246,230,176,0.12), 0 0 14px -6px rgba(74,160,255,0.6); }
+.igsup-ch:nth-child(3) .igsup-ch-ic { color:#ffb15a; background:radial-gradient(120% 120% at 50% 18%, rgba(255,158,61,0.2), #0b2418); box-shadow:inset 0 1px 0 rgba(246,230,176,0.12), 0 0 14px -6px rgba(255,158,61,0.6); }
+/* quick links → KYC shield gets a sapphire accent */
+.igsup-rows .igsup-row:nth-child(1) .igsup-row-ic { color:#7cc0ff; background:radial-gradient(120% 120% at 50% 18%, rgba(74,160,255,0.2), #0b2418); box-shadow:inset 0 1px 0 rgba(246,230,176,0.12), 0 0 14px -6px rgba(74,160,255,0.55); }
+.igsup-ch, .igsup-row { transition:transform .12s ease, box-shadow .16s ease; }
+.igsup-ch:hover, .igsup-row:hover { box-shadow:inset 0 0 0 1.3px rgba(240,201,74,0.45), inset 0 1.5px 0 rgba(255,255,255,0.14), 0 22px 42px -26px rgba(0,0,0,0.95); }
+@media (prefers-reduced-motion: reduce) { .igsup-back, .igsup-ch, .igsup-row { transition:none; } }
 `;

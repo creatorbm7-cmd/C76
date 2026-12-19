@@ -242,4 +242,37 @@ const CSS = `
 .igm-fine { text-align:center; font-size:10px; color:var(--mut); margin:2px 0 0; line-height:1.5; }
 
 @media (prefers-reduced-motion: reduce) { .igm-spin { animation:none; } .igm-bar-fill { transition:none; } .igm-play:active, .igm-retry:active { transform:none; } }
+
+/* ══ RICH POLISH — C74 Mining: gold-framed emerald cabinets, a live gold hero
+   number and jewel-tinted boosts (matches Home / C74 / Leaderboard). Presentation
+   only; no hooks, RPCs, routes, caps, rates or logic touched. ══ */
+/* EARNING HERO → gold-framed emerald cabinet + diagonal glint + animated gold today-count */
+.igmine .igm-hero { border-color:transparent;
+  background:
+    radial-gradient(120% 120% at 50% 0%, rgba(240,201,74,0.16), transparent 52%),
+    radial-gradient(130% 120% at 50% 0%, rgba(46,224,138,0.18), transparent 58%),
+    linear-gradient(160deg, rgba(21,78,50,0.96), rgba(6,24,15,0.96));
+  box-shadow:inset 0 0 0 1.4px rgba(240,201,74,0.5), inset 0 1.6px 0 rgba(255,255,255,0.28), inset 0 0 26px rgba(46,224,138,0.12), 0 0 24px -10px rgba(240,201,74,0.45), 0 20px 44px -22px rgba(0,0,0,0.86); }
+.igmine .igm-hero::after { background:linear-gradient(105deg, transparent 42%, rgba(255,244,207,0.12) 50%, transparent 58%); transform:translateX(-150%); animation:igmSweep 7s ease-in-out infinite; }
+@keyframes igmSweep { 0%,74% { transform:translateX(-150%); } 90%,100% { transform:translateX(150%); } }
+.igmine .igm-today { background-image:linear-gradient(100deg,#fff8e0 0%,#ffe9a8 22%,#f7d868 42%,#e0a93a 58%,#ffe9a8 80%,#fff8e0 100%);
+  background-size:220% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+  animation:igmGold 5.5s ease-in-out infinite; }
+@keyframes igmGold { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+/* CARD GROUPS → gold-framed emerald cabinet depth */
+.igmine .igm-stat, .igmine .igm-levels, .igmine .igm-life, .igmine .igm-note {
+  border-color:transparent !important;
+  box-shadow:inset 0 0 0 1.1px rgba(240,201,74,0.34), inset 0 1.3px 0 rgba(255,255,255,0.14), inset 0 0 18px rgba(46,224,138,0.07), 0 16px 32px -20px rgba(0,0,0,0.84) !important; }
+.igmine .igm-note.soon { border:1px dashed var(--line) !important;
+  box-shadow:inset 0 1px 0 rgba(246,230,176,0.1), 0 12px 28px -20px rgba(0,0,0,0.8) !important; }
+/* BOOST STATS → jewel-tinted for variety: emerald · gold (VIP) · amber (streak) */
+.igmine .igm-stats .igm-stat:nth-child(1) { box-shadow:inset 0 0 0 1.1px rgba(46,224,138,0.42), inset 0 1.3px 0 rgba(255,255,255,0.14), inset 0 0 18px rgba(46,224,138,0.1), 0 16px 32px -20px rgba(0,0,0,0.84) !important; }
+.igmine .igm-stats .igm-stat:nth-child(1) .igm-stat-v { color:#6ff0c0; }
+.igmine .igm-stats .igm-stat:nth-child(3) .igm-stat-v { color:#ffc06b; }
+/* RANK LADDER → brighter current-rank cabinet + gold "You" tag glow */
+.igmine .igm-lv.current { box-shadow:inset 0 0 0 1px rgba(240,201,74,0.4), 0 10px 24px -16px rgba(0,0,0,0.8); }
+.igmine .igm-lv-tag { box-shadow:inset 0 1px 0 rgba(255,255,255,0.5), 0 0 12px -3px rgba(240,201,74,0.7); }
+@media (prefers-reduced-motion: reduce) {
+  .igmine .igm-hero::after, .igmine .igm-today { animation:none !important; }
+  .igmine .igm-today { background-position:0% 50% !important; } }
 `;

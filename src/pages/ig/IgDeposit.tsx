@@ -321,5 +321,24 @@ const CSS = `
     0 0 22px -8px rgba(240,201,74,0.5),
     0 16px 36px -20px rgba(0,0,0,0.84) !important; }
 
+/* ══ RICH POLISH v3 — cabinet cohesion (presentation only; no hooks / routes /
+   gating / amounts / disclaimers touched). Lifts the method tiles, free-play faucet
+   row and reel plates to the same gold-framed emerald "cabinet" used on Wallet /
+   Leaderboard / Bank, warms the hero art, and gold-gradients the section title. */
+.ige-hero img { filter:saturate(1.1) contrast(1.05) brightness(1.03) drop-shadow(0 8px 16px rgba(0,0,0,0.5)) drop-shadow(0 0 20px rgba(240,201,74,0.4)); }
+.igct-sub { letter-spacing:.2px; }
+.igdep-tile, .igdep-demo { border-color:transparent !important;
+  background:radial-gradient(120% 100% at 0% 0%, rgba(58,240,160,.1), transparent 56%), linear-gradient(165deg, rgba(20,64,42,.94), rgba(7,22,14,.96)) !important;
+  box-shadow:inset 0 0 0 1.25px rgba(240,201,74,.4), inset 0 1.5px 0 rgba(255,255,255,.12), inset 0 0 28px rgba(46,224,138,.07), 0 20px 44px -26px rgba(0,0,0,.9) !important; }
+/* Recommended single tile keeps a warmer gold ring + glow (higher specificity wins) */
+.igdep-grid--single .igdep-tile { box-shadow:
+    inset 0 0 0 1.4px rgba(240,201,74,0.55), inset 0 1.6px 0 rgba(255,255,255,0.26),
+    inset 0 0 22px rgba(46,224,138,0.12), 0 0 24px -8px rgba(240,201,74,0.52),
+    0 18px 40px -22px rgba(0,0,0,0.88) !important; }
+/* Reel: crisp gold-rimmed inset so the brand plate reads as a framed window */
+.igdep-reel { border-color:transparent !important;
+  box-shadow:inset 0 0 0 1.4px rgba(240,201,74,.4), inset 0 1px 0 rgba(255,255,255,.1), inset 0 -10px 18px -10px rgba(0,0,0,.5) !important; }
+.igdep-sec-t { background:linear-gradient(180deg,#fff4cf,#f0c94a 55%,#c68a2e); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+
 @media (prefers-reduced-motion: reduce) { .ig *, .ig *::before, .ig *::after { animation:none !important; transition:none !important; } }
 `;

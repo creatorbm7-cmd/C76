@@ -145,4 +145,7 @@ const CSS = `
 .igevt-foot { text-align:center; margin-top:6px; font-size:10.5px; font-weight:600; color:var(--mut); }
 
 @media (prefers-reduced-motion: reduce) { .ig *{ animation:none!important; } .igevt-hero-h { -webkit-text-fill-color:var(--gold); } .igevt-row:active { transform:none; } }
+/* ══ COHESION v4 — section labels match the sibling screens (faint + wider tracking,
+   as in IgMissions/IgActivity) instead of bright white. Presentation only. ══ */
+.igevt-main .igevt-sec { color:var(--faint); font-size:10px; letter-spacing:.14em; font-weight:700; }
 `;

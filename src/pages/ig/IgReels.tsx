@@ -317,5 +317,14 @@ const CSS = `
 .igr-prize:hover { transform:translateY(-2px); box-shadow:0 14px 30px -14px rgba(0,0,0,0.7), 0 0 20px -6px rgba(240,201,74,0.5); }
 .igr-prize::before { padding:1.8px !important; }
 .igr-prize:hover::before { background:linear-gradient(140deg, rgba(255,251,232,1), rgba(240,201,74,0.85) 50%, rgba(14,122,74,0.5)) !important; }
+/* ══ COHESION v4 — jewel-tone variety on the prize-tier icons (gold reserved for the
+   top prize only), echoing IgHome's per-tile accents + the house jewel palette.
+   Presentation only; emoji glow colour only — no data/routes/logic touched. ══ */
+.igr-prizes .igr-prize:nth-child(1) .igr-prize-ic { filter:drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(240,201,74,.6)); }   /* gold — top prize */
+.igr-prizes .igr-prize:nth-child(2) .igr-prize-ic { filter:drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(255,158,61,.55)); }  /* amber */
+.igr-prizes .igr-prize:nth-child(3) .igr-prize-ic { filter:drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(255,90,126,.5)); }   /* ruby */
+.igr-prizes .igr-prize:nth-child(4) .igr-prize-ic { filter:drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(154,108,255,.55)); } /* violet */
+.igr-prizes .igr-prize:nth-child(5) .igr-prize-ic { filter:drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(74,160,255,.55)); }  /* sapphire */
+.igr-prizes .igr-prize:nth-child(6) .igr-prize-ic { filter:drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(48,224,207,.55)); }  /* cyan */
 @media (prefers-reduced-motion:reduce){ .ig *{ animation:none!important; } .igr-wheel, .igr-hero, .igr-wh-bulbs, .igr-wh-glow, .igr-wheel3d::after{ animation:none!important; } }
 `;

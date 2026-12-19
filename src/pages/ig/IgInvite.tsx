@@ -117,6 +117,9 @@ const CSS = `
 .iginv-stat-ic { width:38px; height:38px; margin:0 auto; display:grid; place-items:center; border-radius:12px; color:var(--antique);
   background:radial-gradient(120% 120% at 50% 18%, #1a5738, #0b2418); border:1px solid var(--line); box-shadow:inset 0 1px 0 rgba(246,230,176,0.12); }
 .iginv-stat-ic.gold { color:#3a2708; background:linear-gradient(180deg,var(--gold-lite),var(--gold) 55%,var(--gold-deep)); border-color:transparent; }
+/* Jewel-tone variety on the team tiles — sapphire direct, violet team, gold earned */
+.iginv-stat:nth-child(1) .iginv-stat-ic { color:#5aa6ff; background:radial-gradient(120% 120% at 50% 18%, rgba(90,166,255,0.2), #0a1733); border-color:rgba(90,166,255,0.4); box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), 0 0 12px -5px rgba(90,166,255,0.6); }
+.iginv-stat:nth-child(2) .iginv-stat-ic { color:#bb8cff; background:radial-gradient(120% 120% at 50% 18%, rgba(187,140,255,0.2), #1a0b33); border-color:rgba(187,140,255,0.4); box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), 0 0 12px -5px rgba(187,140,255,0.6); }
 .iginv-stat-n { font-size:22px; font-weight:900; margin-top:8px; color:#f3ffe9; font-variant-numeric:tabular-nums; }
 .iginv-stat-l { font-size:9.5px; color:var(--mut); text-transform:uppercase; letter-spacing:0.5px; font-weight:800; margin-top:2px; }
 

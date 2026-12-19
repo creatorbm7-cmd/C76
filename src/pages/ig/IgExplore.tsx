@@ -250,4 +250,12 @@ const CSS = `
   background:linear-gradient(180deg,#fff8dc,#f5cf55 60%,#c68a2e); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
 .igl-stat-live em { background:linear-gradient(180deg,#9ffcc4,#2ee08a 55%,#0e7a4a); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 @media (prefers-reduced-motion:reduce){ .ige-cell img, .ige-cell:hover img { transform:none; transition:none; } }
+/* ══ COHESION v4 — filter chips adopt the app-wide chip bar: emerald active · restrained
+   rest · gold kept only as a sparing count accent — matching IgLeaderboard & IgActivity
+   (and the DE-GOLD direction of IgHome). Presentation only; no data/routes/logic touched. ══ */
+.ig .ige-cat { background:rgba(4,16,10,0.55); box-shadow:none; border:1px solid var(--line); color:var(--ink); font-weight:700; }
+.ig .ige-cat em { color:#0a2410; background:linear-gradient(180deg,#fff3c8,#f0c94a 60%,#c68a2e); box-shadow:inset 0 1px 0 rgba(255,255,255,0.5); }
+.ig .ige-cat:active { transform:translateY(1px) scale(0.97); }
+.ig .ige-cat.on { color:#04180e; border-color:transparent; background:linear-gradient(180deg,#9ffcc4,#2ee08a 55%,#0e7a4a); box-shadow:inset 0 1px 0 rgba(255,255,255,0.5), 0 0 16px -5px rgba(46,224,138,0.6), 0 6px 14px -6px rgba(0,0,0,0.5); }
+.ig .ige-cat.on em { color:#f3ffe9; background:rgba(4,22,12,0.6); }
 `;

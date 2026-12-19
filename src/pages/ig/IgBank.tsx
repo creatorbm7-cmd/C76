@@ -259,4 +259,10 @@ const CSS = `
   .igbank-save, .igbank-break-btn, .igbank-chip, .igbank-back { transition:none !important; }
   .igbank-save:active, .igbank-break-btn:active { transform:none; }
 }
+/* ══ RICH POLISH v3 — quick-chip glass (presentation only; no RPC / savings / streak /
+   bonus / min-deposit logic touched). Gives the inactive save-amount chips the same
+   subtle emerald-glass highlight the rest of the family uses so they don't read flat
+   beside the gold-framed panels; the selected (.on) chip keeps its gold fill. */
+.igbank-chip:not(.on):not(:disabled) { background:linear-gradient(180deg, rgba(14,46,30,.6), rgba(5,18,11,.72));
+  box-shadow:inset 0 1px 0 rgba(246,230,176,.08), inset 0 0 0 1px rgba(240,201,74,.18); }
 `;

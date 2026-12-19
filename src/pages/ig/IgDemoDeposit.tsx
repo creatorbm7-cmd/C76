@@ -362,5 +362,17 @@ const CSS = `
 .igdemo-cta > * { position:relative; z-index:2; }
 @keyframes igdemoCtaSheen { 0%,70% { left:-45%; } 100% { left:130%; } }
 
+/* ══ RICH POLISH v3 — cabinet cohesion (presentation only; free-play faucet — no hooks /
+   edge-function / min-max limits / "free-play · no real money" labels touched). Lifts the
+   honest demo notice and the method chips to the gold-framed emerald cabinet used across
+   the money screens; the active method keeps its emerald+gold ring. */
+.igdemo-note { border-color:transparent !important;
+  box-shadow:inset 0 0 0 1.2px rgba(240,201,74,.38), inset 0 1.4px 0 rgba(255,255,255,.12), inset 0 0 24px rgba(46,224,138,.07), 0 20px 42px -24px rgba(0,0,0,.86) !important; }
+.igdemo-method { border-color:transparent !important;
+  background:radial-gradient(120% 100% at 0% 0%, rgba(58,240,160,.09), transparent 56%), linear-gradient(165deg, rgba(20,64,42,.93), rgba(7,22,14,.96)) !important;
+  box-shadow:inset 0 0 0 1.2px rgba(240,201,74,.34), inset 0 1.3px 0 rgba(255,255,255,.11), 0 18px 40px -24px rgba(0,0,0,.86) !important; }
+.igdemo-method--disabled { box-shadow:inset 0 0 0 1px var(--line) !important; }
+.igdemo-sec-t { background:linear-gradient(180deg,#fff4cf,#f0c94a 55%,#c68a2e); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+
 @media (prefers-reduced-motion: reduce) { .ig *, .ig *::before, .ig *::after { animation:none !important; transition:none !important; } }
 `;

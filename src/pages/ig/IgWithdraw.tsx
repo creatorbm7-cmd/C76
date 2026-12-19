@@ -369,5 +369,19 @@ const CSS = `
 @keyframes igwdGold { 0%,100% { background-position:0% 0; } 50% { background-position:100% 0; } }
 /* PRIMARY CTA → gloss + gold halo */
 .igwd-cta:not(:disabled) { box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.62), inset 0 -3px 7px rgba(0,0,0,0.2), 0 0 18px -3px rgba(240,201,74,0.62), 0 9px 20px -9px rgba(0,0,0,0.6); }
+/* ══ RICH POLISH v3 — cabinet cohesion (presentation only; no hooks / RPC / fees /
+   limits / address validation / disclaimers touched). Raises the amount+address form,
+   the fee breakdown and the history card to the gold-framed emerald cabinet used on
+   Wallet / Leaderboard / Bank, and warms the hero art + section labels. */
+.ige-hero img { filter:saturate(1.1) contrast(1.05) brightness(1.03) drop-shadow(0 8px 16px rgba(0,0,0,0.5)) drop-shadow(0 0 20px rgba(240,201,74,0.4)); }
+.igwd-card { border-color:transparent !important;
+  background:radial-gradient(120% 100% at 0% 0%, rgba(58,240,160,.1), transparent 56%), linear-gradient(165deg, rgba(20,64,42,.94), rgba(7,22,14,.96)) !important;
+  box-shadow:inset 0 0 0 1.25px rgba(240,201,74,.4), inset 0 1.5px 0 rgba(255,255,255,.12), inset 0 0 30px rgba(46,224,138,.07), 0 22px 46px -26px rgba(0,0,0,.9) !important; }
+.igwd-bd { border-color:transparent !important;
+  box-shadow:inset 0 0 0 1.2px rgba(240,201,74,.38), inset 0 1.4px 0 rgba(255,255,255,.12), 0 20px 42px -24px rgba(0,0,0,.86) !important; }
+/* Inputs: deeper emerald glass with a faint gold inset (emerald focus ring unchanged) */
+.igwd-input { box-shadow:inset 0 1px 0 rgba(246,230,176,0.06), inset 0 0 0 1px rgba(240,201,74,0.14); }
+.igwd-sec { letter-spacing:.9px; }
+
 @media (prefers-reduced-motion: reduce) { .igwd-bal::after, .igwd-bal-val { animation:none; } }
 `;

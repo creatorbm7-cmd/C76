@@ -183,6 +183,10 @@ const CSS = `
 .igvip-perk { display:flex; align-items:center; gap:12px; padding:12px 13px; border-radius:13px; background:rgba(4,16,10,.5); border:1px solid var(--hair); }
 .igvip-perk-ic { width:36px; height:36px; border-radius:11px; display:grid; place-items:center; color:var(--grn); flex-shrink:0;
   background:radial-gradient(120% 120% at 50% 15%, rgba(46,224,138,.17), rgba(6,24,15,.45)); border:1px solid var(--line); box-shadow:0 0 12px -4px rgba(46,224,138,.5); }
+/* Jewel-tone variety across the three benefits — gold cashback, sapphire withdrawals, violet support */
+.igvip-perk:nth-child(1) .igvip-perk-ic { color:var(--gold); background:radial-gradient(120% 120% at 50% 15%, rgba(240,201,74,.19), rgba(6,24,15,.45)); border-color:rgba(240,201,74,.42); box-shadow:0 0 12px -4px rgba(240,201,74,.55); }
+.igvip-perk:nth-child(2) .igvip-perk-ic { color:#5aa6ff; background:radial-gradient(120% 120% at 50% 15%, rgba(90,166,255,.19), rgba(6,24,15,.45)); border-color:rgba(90,166,255,.4); box-shadow:0 0 12px -4px rgba(90,166,255,.55); }
+.igvip-perk:nth-child(3) .igvip-perk-ic { color:#bb8cff; background:radial-gradient(120% 120% at 50% 15%, rgba(187,140,255,.19), rgba(6,24,15,.45)); border-color:rgba(187,140,255,.4); box-shadow:0 0 12px -4px rgba(187,140,255,.55); }
 .igvip-perk-tx b { display:block; font-size:13px; font-weight:800; color:var(--ink); } .igvip-perk-tx small { font-size:11.5px; color:var(--mut); font-weight:600; }
 
 .igvip-tiers { display:flex; flex-direction:column; gap:8px; }

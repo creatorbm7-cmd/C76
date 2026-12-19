@@ -332,4 +332,10 @@ const CSS = `
 .igkyc-spin { animation:igkyc-spin 0.9s linear infinite; }
 @keyframes igkyc-spin { to { transform:rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .igkyc-spin, .igkyc-hero::after { animation:none; } .igkyc-cta:active { transform:none; } }
+
+/* ── cross-page consistency: back/refresh affordance (presentation only) ── */
+.igkyc-back, .igkyc-refresh { transition:background .18s, transform .12s; }
+.igkyc-back:hover, .igkyc-refresh:hover { background:rgba(255,255,255,.05); }
+.igkyc-back:active, .igkyc-refresh:active { transform:scale(.9); }
+@media (prefers-reduced-motion: reduce) { .igkyc-back, .igkyc-refresh { transition:none; } }
 `;

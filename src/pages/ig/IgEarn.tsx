@@ -225,4 +225,62 @@ const CSS = `
 .ige-foot { font-size:11.5px; color:var(--mut); text-align:center; margin:18px 6px 4px; line-height:1.5; }
 
 @media (prefers-reduced-motion:reduce){ .ige-spin { animation:none !important; } }
+
+/* ══ RICH POLISH — Play & Earn: cohesive gold-framed emerald cabinets + jewel-tone
+   way-icons (matches Home / C74 / Rewards). Presentation only; no hooks, RPCs,
+   routes, labels, rates or logic touched. ══ */
+/* felt depth consistency with the rest of the C74 bucket */
+.ig.ige { background:
+    radial-gradient(120% 58% at 50% -10%, rgba(240,201,74,0.10) 0%, transparent 46%),
+    radial-gradient(120% 70% at 50% -6%, rgba(40,150,100,0.5) 0%, transparent 56%),
+    linear-gradient(180deg,#0d3d28 0%, #072517 46%, #04160d 100%) !important; background-attachment:fixed; }
+/* BALANCE HERO → self-contained gold-framed emerald cabinet + diagonal glint +
+   live gold number (the C74 brand coin stays gold) */
+.ige .ige-hero { position:relative; overflow:hidden; border:1px solid transparent !important;
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgba(240,201,74,0.18), transparent 52%),
+    radial-gradient(120% 120% at 0% 0%, rgba(58,240,160,0.18), transparent 58%),
+    linear-gradient(180deg, rgba(21,78,50,0.96), rgba(6,24,15,0.96)) !important;
+  box-shadow:
+    inset 0 0 0 1.4px rgba(240,201,74,0.55),
+    inset 0 1.6px 0 rgba(255,255,255,0.3),
+    inset 0 0 26px rgba(46,224,138,0.14),
+    0 0 24px -8px rgba(240,201,74,0.5),
+    0 20px 44px -22px rgba(0,0,0,0.86) !important; }
+.ige .ige-hero::after { content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:linear-gradient(105deg, transparent 42%, rgba(255,244,207,0.13) 50%, transparent 58%);
+  transform:translateX(-150%); animation:igeSweep 7s ease-in-out infinite; }
+@keyframes igeSweep { 0%,74% { transform:translateX(-150%); } 90%,100% { transform:translateX(150%); } }
+.ige .ige-hero-l, .ige .ige-tier { position:relative; z-index:1; }
+.ige .ige-hero-v { background-image:linear-gradient(100deg,#fff8e0 0%,#ffe9a8 22%,#f7d868 42%,#e0a93a 58%,#ffe9a8 80%,#fff8e0 100%);
+  background-size:220% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+  animation:igeGold 5.5s ease-in-out infinite; }
+.ige .ige-hero-v em { -webkit-text-fill-color:initial; color:var(--gold); }
+@keyframes igeGold { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+.ige .ige-tier-ic { display:grid; place-items:center; width:46px; height:46px; border-radius:14px; font-size:24px;
+  background:radial-gradient(120% 120% at 50% 16%, rgba(46,224,138,.2), rgba(6,24,15,.5)); border:1px solid var(--hair);
+  box-shadow:inset 0 1px 0 rgba(246,230,176,.22), 0 6px 14px -6px rgba(0,0,0,.6); }
+/* WAY ROWS → gold-framed cabinet rows with jewel-tone medallions (gold kept sparing) */
+.ige .ige-way { border-color:transparent !important;
+  box-shadow:inset 0 0 0 1.1px rgba(240,201,74,0.3), inset 0 1.3px 0 rgba(255,255,255,0.14), 0 14px 30px -20px rgba(0,0,0,0.82) !important;
+  transition:transform .12s ease, box-shadow .16s ease !important; }
+.ige .ige-way:active { transform:translateY(1px) scale(.995); }
+.ige .ige-way-ic { color:#d8ffe9 !important;
+  background:radial-gradient(120% 120% at 50% 16%, #1e6440, #061a10 78%) !important;
+  border:1px solid var(--hair) !important;
+  box-shadow:inset 0 1px 0 rgba(246,230,176,0.22), inset 0 -3px 6px rgba(0,0,0,0.3), 0 5px 12px -5px rgba(0,0,0,0.6) !important; }
+/* per-way jewel accent: sapphire · amber · violet · ruby · emerald · cyan */
+.ige .ige-way:nth-child(1) .ige-way-ic { color:#7cc0ff !important; border-color:rgba(74,160,255,.42) !important; box-shadow:inset 0 1px 0 rgba(246,230,176,0.22), 0 0 13px -3px rgba(74,160,255,0.55), 0 5px 12px -5px rgba(0,0,0,0.6) !important; }
+.ige .ige-way:nth-child(2) .ige-way-ic { color:#ffc06b !important; border-color:rgba(255,158,61,.44) !important; box-shadow:inset 0 1px 0 rgba(246,230,176,0.22), 0 0 13px -3px rgba(255,158,61,0.5), 0 5px 12px -5px rgba(0,0,0,0.6) !important; }
+.ige .ige-way:nth-child(3) .ige-way-ic { color:#c9a6ff !important; border-color:rgba(154,108,255,.44) !important; box-shadow:inset 0 1px 0 rgba(246,230,176,0.22), 0 0 13px -3px rgba(154,108,255,0.5), 0 5px 12px -5px rgba(0,0,0,0.6) !important; }
+.ige .ige-way:nth-child(4) .ige-way-ic { color:#ff8ea8 !important; border-color:rgba(255,90,126,.42) !important; box-shadow:inset 0 1px 0 rgba(246,230,176,0.22), 0 0 13px -3px rgba(255,90,126,0.5), 0 5px 12px -5px rgba(0,0,0,0.6) !important; }
+.ige .ige-way:nth-child(5) .ige-way-ic { color:#6ff0c0 !important; border-color:rgba(46,224,138,.46) !important; box-shadow:inset 0 1px 0 rgba(246,230,176,0.22), 0 0 13px -3px rgba(46,224,138,0.55), 0 5px 12px -5px rgba(0,0,0,0.6) !important; }
+.ige .ige-way:nth-child(6) .ige-way-ic { color:#6ee6d6 !important; border-color:rgba(48,224,207,.44) !important; box-shadow:inset 0 1px 0 rgba(246,230,176,0.22), 0 0 13px -3px rgba(48,224,207,0.5), 0 5px 12px -5px rgba(0,0,0,0.6) !important; }
+/* BREAKDOWN + HISTORY → cabinet framing to match the ways */
+.ige .ige-bd, .ige .ige-hist { border-color:transparent !important;
+  box-shadow:inset 0 0 0 1.1px rgba(240,201,74,0.3), inset 0 1.3px 0 rgba(255,255,255,0.14), inset 0 0 20px rgba(46,224,138,0.06), 0 16px 32px -20px rgba(0,0,0,0.82) !important; }
+@media (prefers-reduced-motion:reduce){
+  .ige .ige-hero::after, .ige .ige-hero-v { animation:none !important; }
+  .ige .ige-hero-v { background-position:0% 50% !important; }
+  .ige .ige-way { transition:none !important; } .ige .ige-way:active { transform:none; } }
 `;

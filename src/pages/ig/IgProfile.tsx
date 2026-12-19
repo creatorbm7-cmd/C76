@@ -301,4 +301,13 @@ body .ig .igp-grid .igp-cell:active .igp-cell-art { transform:scale(1.1); filter
   .igp-stat b{ background-position:0% 50%!important; }
   .igp-vip-bar span, .igp-btn, .igp-stat, .ig-ic, .igp-vip, .igp-hl-i { transition:none!important; }
 }
+
+/* ── premium polish: per-highlight jewel rings (de-gold variety) matching the
+   IgHome stories direction — presentation only; no markup/routes touched ── */
+.igp-hl-i:nth-child(1) .igp-hl-ring { background:conic-gradient(from 0deg,#f6c945,#fff4cf 18%,#e0a93a 55%,#f6c945 85%); box-shadow:0 0 16px -3px rgba(240,201,74,0.6), 0 0 28px -10px rgba(240,201,74,0.4); } /* VIP gold */
+.igp-hl-i:nth-child(2) .igp-hl-ring { background:conic-gradient(from 0deg,#ffab3d,#ffe6ad 22%,#cf5f08 55%,#ffab3d 85%); box-shadow:0 0 16px -4px rgba(255,158,61,0.55); } /* Rewards amber */
+.igp-hl-i:nth-child(3) .igp-hl-ring { background:conic-gradient(from 0deg,#bb8cff,#ecdcff 22%,#5a2db0 55%,#bb8cff 85%); box-shadow:0 0 16px -4px rgba(154,108,255,0.55); } /* Missions violet */
+.igp-hl-i:nth-child(4) .igp-hl-ring { background:conic-gradient(from 0deg,#9ff6c6,#37e29a 42%,#0e7a4a 72%,#9ff6c6); box-shadow:0 0 16px -4px rgba(46,224,138,0.55); } /* C74 emerald */
+.igp-hl-i:nth-child(5) .igp-hl-ring { background:conic-gradient(from 0deg,#5aa6ff,#cfe6ff 22%,#1150bd 55%,#5aa6ff 85%); box-shadow:0 0 16px -4px rgba(74,160,255,0.55); } /* Bank sapphire */
+.igp-hl-i:nth-child(6) .igp-hl-ring { background:conic-gradient(from 0deg,#3fe0cf,#c4fff6 22%,#0a8f86 55%,#3fe0cf 85%); box-shadow:0 0 16px -4px rgba(48,224,207,0.55); } /* Stats cyan */
 `;
