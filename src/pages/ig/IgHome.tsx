@@ -509,4 +509,18 @@ const CSS = `
 .ig-story-badge::after { box-shadow: inset 0 0 0 2.2px rgba(240,201,74,0.85), inset 0 0 0 3.4px rgba(10,36,16,0.85) !important; }
 .ig-story-me { border-color:rgba(240,201,74,0.7) !important; box-shadow:0 0 15px -5px rgba(240,201,74,0.5); }
 @media (prefers-reduced-motion:reduce){ .ig-story-av.ring::before{ animation:none; } }
+
+/* ══ DE-GOLD v4 — multi-colour story rings (remove the uniform gold) ══
+   Each shortcut gets its own jewel ring instead of all-gold. Presentation only. */
+.ig-story-av.ring { box-shadow:0 0 16px -6px rgba(0,0,0,0.55) !important; }
+.ig-story:nth-child(2) .ig-story-av.ring::before { background:conic-gradient(from 0deg,#ffab3d,#ffe6ad 22%,#cf5f08 52%,#ffab3d 82%) !important; } /* amber */
+.ig-story:nth-child(3) .ig-story-av.ring::before { background:conic-gradient(from 0deg,#bb8cff,#ecdcff 22%,#5a2db0 55%,#bb8cff 85%) !important; } /* violet */
+.ig-story:nth-child(4) .ig-story-av.ring::before { background:conic-gradient(from 0deg,#ff6f91,#ffd3de 22%,#b31446 55%,#ff6f91 85%) !important; } /* ruby */
+.ig-story:nth-child(5) .ig-story-av.ring::before { background:conic-gradient(from 0deg,#5aa6ff,#cfe6ff 22%,#1150bd 55%,#5aa6ff 85%) !important; } /* sapphire */
+.ig-story:nth-child(6) .ig-story-av.ring::before { background:conic-gradient(from 0deg,#3fe0cf,#c4fff6 22%,#0a8f86 55%,#3fe0cf 85%) !important; } /* cyan */
+.ig-story:nth-child(7) .ig-story-av.ring::before { background:conic-gradient(from 0deg,#9ff6c6,#37e29a 40%,#0e7a4a 70%,#9ff6c6) !important; } /* emerald */
+.ig-story:nth-child(8) .ig-story-av.ring::before { background:conic-gradient(from 0deg,#ff9ec6,#ff6f91 40%,#b31446 72%,#ff9ec6) !important; } /* rose */
+/* De-gold the "You" avatar ring + glow → emerald */
+.ig-story-me { border-color:rgba(58,224,140,0.7) !important; box-shadow:0 0 15px -5px rgba(58,224,140,0.5) !important; }
+.ig-story-add { background:radial-gradient(120% 120% at 50% 20%, #9ff6c6, #2ee08a 55%, #0e7a4a) !important; }
 `;
